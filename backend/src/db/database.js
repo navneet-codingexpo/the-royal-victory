@@ -1,0 +1,38 @@
+import Database from 'better-sqlite3';
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+
+export function createDatabase(databasePath) {
+  const resolved = path.isAbsolute(databasePath)
+    ? databasePath
+    : path.resolve(path.join(__dirname, '../..'), databasePath);
+
+  fs.mkdirSync(path.dirname(resolved), { recursive: true });
+
+  const db = new Database(resolved);
+  db.pragma('journal_mode = WAL');
+
+  db.exec(`
+    CREATE TABLE IF NOT EXISTS contact_submissions (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      name TEXT NOT NULL,
+      email TEXT NOT NULL,
+      phone TEXT,
+      enquiry_type TEXT NOT NULL,
+      message TEXT NOT NULL,
+      fingerprint TEXT NOT NULL,
+      created_at TEXT NOT NULL DEFAULT (datetime('now'))
+    );
+
+    CREATE INDEX IF NOT EXISTS idx_contact_fingerprint
+      ON contact_submissions (fingerprint);
+
+    CREATE INDEX IF NOT EXISTS idx_contact_created_at
+      ON contact_submissions (created_at);
+  `);
+
+  return db;
+}
