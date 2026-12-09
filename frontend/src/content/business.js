@@ -1,150 +1,231 @@
 /**
  * EDITABLE — Business Opportunity page
- * PLACEHOLDER: replace with approved opportunity copy, income plan details, and FAQs.
- * Do not invent earnings claims.
+ * Keep claims careful: no guaranteed earnings or invented figures.
  */
 
 export const businessContent = {
   pageIntro: {
     eyebrow: 'Business Opportunity',
-    title: 'Business Opportunity',
-    text: 'Explore how The Royal Victory introduces direct selling education, a clear business model, and practical first steps—without exaggerated promises.',
+    title: 'Business Opportunity in Direct Selling with AWPL',
+    text: 'Think beyond employment. Explore entrepreneurship. Build your own journey.',
   },
-  sections: [
-    {
-      id: 'understanding-direct-selling',
-      type: 'prose',
-      title: 'Understanding Direct Selling',
-      intro: 'A plain-language overview of the industry and how people typically participate.',
-      paragraphs: [
-        'Direct selling is a way of introducing products and services through personal recommendation, demonstration, and relationship-based conversations rather than traditional retail shelves alone.',
-        'At The Royal Victory, we emphasise education first: understanding ethics, customer care, and long-term team habits before rushing into activity.',
-        // PLACEHOLDER
-        'Additional market context and company-specific framing will be published here once approved.',
-      ],
+
+  platformIntro: {
+    id: 'platform-intro',
+    eyebrow: 'AWPL × Team Royal Victory',
+    kicker:
+      'One platform. Multiple possibilities. A new perspective on personal and professional growth.',
+    lead:
+      'The future belongs to those who are willing to learn, adapt, take initiative and create opportunities.',
+    paragraphs: [
+      'Discover the direct selling business ecosystem of Asclepius Wellness Private Limited (AWPL)—a platform to explore entrepreneurship through product awareness, product promotion, customer relationships and business development.',
+      'At Team Royal Victory Dream Riders, we go beyond introducing an opportunity. We focus on developing people through structured training, strategic business planning, personalised mentorship and leadership development.',
+      'Our vision is to empower individuals with knowledge, strengthen entrepreneurial capabilities and build a culture where people learn, lead and grow together.',
+    ],
+    closing:
+      "Don't just look for an opportunity. Develop the capability to build one.",
+    image: {
+      src: '/gallery/01.jpg',
+      alt: 'Team Royal Victory leaders and members at an Asclepius wellness programme',
     },
-    {
-      id: 'business-model',
-      type: 'cards',
-      title: 'Business Model',
-      intro: 'High-level building blocks of how the opportunity is structured.',
-      columns: 3,
-      items: [
-        {
-          id: 'bm-learn',
-          icon: 'education',
-          title: 'Learn',
-          description: 'Build product and industry understanding through guided learning.',
-        },
-        {
-          id: 'bm-share',
-          icon: 'community',
-          title: 'Share',
-          description: 'Introduce products and the opportunity through honest conversations.',
-        },
-        {
-          id: 'bm-lead',
-          icon: 'leadership',
-          title: 'Lead',
-          description: 'Support others with coaching habits, clarity, and consistent follow-through.',
-        },
-      ],
-      note: 'PLACEHOLDER: replace with the organisation’s officially approved business-model wording.',
-    },
-    {
-      id: 'how-it-works',
-      type: 'steps',
-      title: 'How It Works',
-      intro: 'A simple sequence many new members follow when getting oriented.',
-      items: [
-        {
-          id: 'hiw-1',
-          title: 'Start with clarity',
-          description: 'Learn the basics, ask questions, and understand expectations before you begin.',
-        },
-        {
-          id: 'hiw-2',
-          title: 'Build product confidence',
-          description: 'Study categories, usage guidance, and customer care so conversations stay helpful.',
-        },
-        {
-          id: 'hiw-3',
-          title: 'Practise conversations',
-          description: 'Use training sessions to improve listening, presenting, and follow-up habits.',
-        },
-        {
-          id: 'hiw-4',
-          title: 'Grow with community',
-          description: 'Stay connected to team learning, recognition, and shared accountability.',
-        },
-      ],
-    },
-    {
-      id: 'getting-started',
-      type: 'list',
-      title: 'Getting Started',
-      intro: 'Suggested first actions for people who want an introduction.',
-      items: [
-        {
-          id: 'gs-1',
-          title: 'Request an introduction',
-          description: 'Use the Contact page to tell us what you would like to understand first.',
-        },
-        {
-          id: 'gs-2',
-          title: 'Attend a learning session',
-          description: 'Join an orientation or training conversation when dates are published.',
-        },
-        {
-          id: 'gs-3',
-          title: 'Review learning materials',
-          description: 'Explore Resources and Learning & Development once materials are released.',
-        },
-      ],
-    },
-    {
-      id: 'income-plan',
-      type: 'prose',
-      title: 'Income Plan',
-      intro: 'Compensation details should only appear after official approval.',
-      paragraphs: [
-        'Income in direct selling depends on personal effort, customer service, team development, and company policies. Results vary and are never guaranteed.',
-        // PLACEHOLDER — do not invent figures
-        'Official income-plan details, rank charts, and example scenarios will be published here once the organisation provides approved documents.',
-      ],
-      note: 'PLACEHOLDER: add approved compensation plan summary and link to official PDF when available.',
-    },
-    {
-      id: 'faqs',
-      type: 'faq',
-      title: 'FAQs',
-      intro: 'Common questions. Answers should be reviewed before launch.',
-      items: [
-        {
-          id: 'faq-1',
-          question: 'Do I need prior experience?',
-          answer:
-            'No. Many people begin as learners. Training and community support are designed to help you build skills step by step.',
-        },
-        {
-          id: 'faq-2',
-          question: 'Is income guaranteed?',
-          answer:
-            'No. Outcomes depend on effort, consistency, product knowledge, and leadership habits. We avoid exaggerated claims.',
-        },
-        {
-          id: 'faq-3',
-          question: 'How do I get started?',
-          answer:
-            'Use Contact Us to request an introduction. A team member can guide you through the next learning step.',
-        },
-        {
-          id: 'faq-4',
-          question: 'Where can I learn more about products?',
-          answer:
-            'Visit Products & Wellness for category overviews. Detailed catalogues will be added when approved.',
-        },
-      ],
-    },
-  ],
+    highlights: [
+      { id: 'h1', label: 'Product awareness' },
+      { id: 'h2', label: 'Mentorship' },
+      { id: 'h3', label: 'Leadership growth' },
+      { id: 'h4', label: 'Business systems' },
+    ],
+  },
+
+  whyExplore: {
+    id: 'why-explore',
+    title: 'Why Explore This Business Opportunity?',
+    intro: '25 Dimensions of Opportunity, Development & Growth',
+    items: [
+      {
+        id: 'dim-01',
+        title: 'Entrepreneurial Opportunity',
+        text: 'Explore the fundamentals of entrepreneurship and participate in a structured direct selling business ecosystem.',
+      },
+      {
+        id: 'dim-02',
+        title: 'Accessible Business Entry',
+        text: "Explore the company's joining process and applicable registration requirements, subject to current company policy.",
+      },
+      {
+        id: 'dim-03',
+        title: 'Free Joining / No Registration Charge',
+        text: "Explore joining without a registration fee, subject to the company's current joining policy and applicable conditions.",
+      },
+      {
+        id: 'dim-04',
+        title: 'Flexible Working Options',
+        text: 'Explore full-time or part-time business participation according to your personal circumstances and availability.',
+      },
+      {
+        id: 'dim-05',
+        title: 'Product Portfolio & Multiple Categories',
+        text: 'Explore a diverse product portfolio across applicable categories, creating opportunities to develop product knowledge and serve different customer interests.',
+      },
+      {
+        id: 'dim-06',
+        title: 'Product & Customer Engagement',
+        text: 'Develop product knowledge, create product awareness and build meaningful customer relationships.',
+      },
+      {
+        id: 'dim-07',
+        title: 'Customer Network Development',
+        text: 'Develop meaningful customer relationships, expand professional networks and strengthen long-term engagement through responsible product awareness and service.',
+      },
+      {
+        id: 'dim-08',
+        title: 'Digital Business & Technology Exposure',
+        text: 'Explore digital tools and platforms for business communication, product awareness, customer engagement and team coordination.',
+      },
+      {
+        id: 'dim-09',
+        title: 'Personal Transformation',
+        text: 'Strengthen confidence, communication, presentation, discipline and interpersonal capabilities.',
+      },
+      {
+        id: 'dim-10',
+        title: 'Skill-Based Career Development',
+        text: 'Build transferable skills in communication, sales, marketing, presentation, relationship management, planning and leadership.',
+      },
+      {
+        id: 'dim-11',
+        title: 'Financial Literacy',
+        text: 'Develop financial awareness, budgeting discipline and a better understanding of business-related financial responsibilities.',
+      },
+      {
+        id: 'dim-12',
+        title: 'Financial Freedom',
+        text: 'Develop financial awareness, business discipline and an entrepreneurial mindset while working towards your personal financial goals.',
+      },
+      {
+        id: 'dim-13',
+        title: 'Business Development',
+        text: 'Learn customer acquisition, relationship management, business planning and team coordination.',
+      },
+      {
+        id: 'dim-14',
+        title: 'Business Multiplication System',
+        text: 'Learn structured approaches to customer development, knowledge sharing, team building and business expansion.',
+      },
+      {
+        id: 'dim-15',
+        title: 'Performance-Based Earning Opportunity',
+        text: "Understand the company's applicable compensation plan and the potential to earn through eligible business activities. Actual earnings depend on performance and applicable terms.",
+      },
+      {
+        id: 'dim-16',
+        title: 'Passive Income Potential',
+        text: 'Explore the potential for ongoing earnings through eligible business activities, customer relationships and team development under the applicable compensation plan. Such earnings require continued business activity and are not guaranteed.',
+      },
+      {
+        id: 'dim-17',
+        title: 'Leadership Development',
+        text: 'Discover your leadership potential, take responsibility and develop the ability to guide and support others.',
+      },
+      {
+        id: 'dim-18',
+        title: 'Team Building & Community Networking',
+        text: 'Connect with individuals from diverse backgrounds, exchange knowledge, develop relationships and become part of a collaborative business community.',
+      },
+      {
+        id: 'dim-19',
+        title: 'National-Level Networking',
+        text: 'Explore opportunities to connect, interact and learn from business partners and leaders across different regions of India.',
+      },
+      {
+        id: 'dim-20',
+        title: 'Training, Events & Leadership Exposure',
+        text: 'Gain exposure to applicable training programmes, business events, leadership interactions and development initiatives.',
+      },
+      {
+        id: 'dim-21',
+        title: 'Recognition & Reward Opportunities',
+        text: "Explore eligible recognition programmes, performance milestones, incentives and rewards offered under the company's prevailing schemes and conditions.",
+      },
+      {
+        id: 'dim-22',
+        title: 'Long-Term Business Development',
+        text: 'Develop skills, relationships and leadership capabilities that can support your long-term entrepreneurial journey.',
+      },
+      {
+        id: 'dim-23',
+        title: 'Business Transferable Within Family',
+        text: 'Explore applicable provisions for business succession or transfer to eligible family members, subject to company policies and approval.',
+      },
+      {
+        id: 'dim-24',
+        title: 'Business Point Continuity – No Lapse Business Point',
+        text: "Understand the applicable provisions for business-point validity, continuity and lapse under the company's current policies.",
+      },
+      {
+        id: 'dim-25',
+        title: 'Generational Security Opportunity',
+        text: 'Build knowledge, entrepreneurial capabilities and a family-oriented business mindset that may create opportunities for future generations. This is an aspiration, not a guarantee of financial security.',
+      },
+    ],
+  },
+
+  whoCanExplore: {
+    id: 'who-can-explore',
+    title: 'Who Can Explore This Opportunity?',
+    headline: 'Opportunity has no single professional background.',
+    intro:
+      'Different backgrounds. Different aspirations. One journey of learning and development.',
+    groups: [
+      {
+        id: 'students-professionals',
+        title: 'Students & Professionals',
+        items: [
+          'Students & Young Professionals',
+          'Job Seekers & Working Professionals',
+          'Underemployed Individuals',
+          'Individuals Exploring a Second Career',
+        ],
+      },
+      {
+        id: 'business-owners',
+        title: 'Business Owners & Entrepreneurs',
+        items: [
+          'Business Owners & Entrepreneurs',
+          'Shopkeepers & Retailers',
+          'Medical Stockists & Pharmacy Owners',
+          'Distributors & Traders',
+        ],
+      },
+      {
+        id: 'homemakers-community',
+        title: 'Homemakers & Community Professionals',
+        items: [
+          'Homemakers',
+          'Social Workers',
+          'Anganwadi Workers & Helpers',
+          'ASHA Workers',
+        ],
+      },
+      {
+        id: 'education-healthcare',
+        title: 'Education & Healthcare Professionals',
+        items: [
+          'Teachers & Education Professionals',
+          'ANMs & Healthcare Support Staff',
+          'Medical Assistants & Clinic Assistants',
+          'Compounding Pharmacy Workers',
+          'Rural Medical Practitioners (RMPs)',
+        ],
+      },
+      {
+        id: 'financial-other',
+        title: 'Financial & Other Professionals',
+        items: [
+          'Insurance Advisors',
+          'Financial Services Professionals',
+          'Individuals interested in entrepreneurship and personal development',
+        ],
+      },
+    ],
+  },
 };

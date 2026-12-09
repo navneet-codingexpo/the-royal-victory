@@ -9,6 +9,100 @@ export const productsContent = {
     title: 'Products & Wellness',
     text: 'Learn how we organise product knowledge and wellness education. Catalogue details appear here once they are approved for publication.',
   },
+
+  /**
+   * Category submenu / mega-menu.
+   * Links from Asclepius Wellness product catalogue (external).
+   */
+  categoryMenu: {
+    title: 'Product categories',
+    columns: [
+      [
+        {
+          id: 'wellness',
+          label: 'Wellness',
+          href: 'https://www.asclepiuswellness.com/product/wellness/',
+        },
+        {
+          id: 'sniss-cosmetic',
+          label: 'Sniss Cosmetic',
+          href: 'https://www.asclepiuswellness.com/product/sniss-cosmetic/',
+        },
+        {
+          id: 'others',
+          label: 'Others',
+          href: 'https://www.asclepiuswellness.com/product/others/',
+        },
+        {
+          id: 'veterinary',
+          label: 'Veterinary',
+          href: 'https://www.asclepiuswellness.com/product/veterinary-/',
+        },
+      ],
+      [
+        {
+          id: 'wellroot',
+          label: 'WellRoot',
+          href: 'https://www.asclepiuswellness.com/product/wellroot/',
+        },
+        {
+          id: 'sniss-herbal',
+          label: 'Sniss Herbal',
+          href: 'https://www.asclepiuswellness.com/product/sniss-herbal/',
+        },
+        {
+          id: 'food',
+          label: 'Food',
+          href: 'https://www.asclepiuswellness.com/product/food/',
+        },
+        {
+          id: 'sniss-elite',
+          label: 'Sniss Elite',
+          href: 'https://www.asclepiuswellness.com/product/sniss-elite/',
+        },
+      ],
+      [
+        {
+          id: 'agriculture',
+          label: 'Agriculture',
+          href: 'https://www.asclepiuswellness.com/product/agriculture/',
+        },
+        {
+          id: 'baby-care',
+          label: 'Baby Care',
+          href: 'https://www.asclepiuswellness.com/product/baby-care/',
+        },
+        {
+          id: 'home-care',
+          label: 'Home Care',
+          href: 'https://www.asclepiuswellness.com/product/home-care/',
+        },
+        {
+          id: 'oral-care',
+          label: 'Oral Care',
+          href: 'https://www.asclepiuswellness.com/product/oral-care/',
+        },
+      ],
+      [
+        {
+          id: 'jeeveda',
+          label: 'Jeeveda',
+          href: 'https://www.asclepiuswellness.com/product/jeeveda/',
+        },
+        {
+          id: 'sniss-fragrances',
+          label: 'Sniss Fragrances',
+          href: 'https://www.asclepiuswellness.com/product/sniss-fragrances/',
+        },
+        {
+          id: 'apparels',
+          label: 'Apparels',
+          href: 'https://www.asclepiuswellness.com/product/apparels/',
+        },
+      ],
+    ],
+  },
+
   sections: [
     {
       id: 'product-catalogue',

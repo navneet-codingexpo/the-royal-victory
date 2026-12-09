@@ -9,18 +9,47 @@ import {
   moreNav,
   primaryNav,
 } from '../content/navigation';
+import { productsContent } from '../content/products';
 import './Header.css';
+
+const PRODUCTS_PATH = '/products-wellness';
+const productCategoryColumns = productsContent.categoryMenu.columns;
+
+function ProductCategoryLabel({ item }) {
+  if (item.href) {
+    return (
+      <a
+        className="site-header__mega-link"
+        href={item.href}
+        target="_blank"
+        rel="noreferrer"
+      >
+        {item.label}
+      </a>
+    );
+  }
+
+  return (
+    <span className="site-header__mega-item" aria-disabled="true">
+      {item.label}
+    </span>
+  );
+}
 
 export default function Header() {
   const [open, setOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
+  const [productsOpen, setProductsOpen] = useState(false);
   const location = useLocation();
   const menuId = useId();
   const moreId = useId();
+  const productsMenuId = useId();
   const toggleRef = useRef(null);
   const panelRef = useRef(null);
   const moreRef = useRef(null);
   const moreButtonRef = useRef(null);
+  const productsRef = useRef(null);
+  const productsCloseTimer = useRef(null);
 
   const phoneHref = brand.contact.phone
     ? `tel:${brand.contact.phone.replace(/[^\d+]/g, '')}`
@@ -28,24 +57,58 @@ export default function Header() {
 
   const moreIsActive = moreNav.some((item) => item.path === location.pathname);
 
+  const clearProductsClose = () => {
+    if (productsCloseTimer.current) {
+      window.clearTimeout(productsCloseTimer.current);
+      productsCloseTimer.current = null;
+    }
+  };
+
+  const openProductsMenu = () => {
+    clearProductsClose();
+    setMoreOpen(false);
+    setProductsOpen(true);
+  };
+
+  const scheduleCloseProductsMenu = () => {
+    clearProductsClose();
+    productsCloseTimer.current = window.setTimeout(() => {
+      setProductsOpen(false);
+    }, 140);
+  };
+
   useEffect(() => {
     setOpen(false);
     setMoreOpen(false);
+    setProductsOpen(false);
   }, [location.pathname]);
 
+  useEffect(
+    () => () => {
+      clearProductsClose();
+    },
+    [],
+  );
+
   useEffect(() => {
-    if (!moreOpen) return undefined;
+    if (!moreOpen && !productsOpen) return undefined;
 
     const onPointerDown = (event) => {
-      if (!moreRef.current?.contains(event.target)) {
+      if (moreOpen && !moreRef.current?.contains(event.target)) {
         setMoreOpen(false);
+      }
+      if (productsOpen && !productsRef.current?.contains(event.target)) {
+        setProductsOpen(false);
       }
     };
 
     const onKeyDown = (event) => {
       if (event.key === 'Escape') {
-        setMoreOpen(false);
-        moreButtonRef.current?.focus();
+        if (productsOpen) setProductsOpen(false);
+        if (moreOpen) {
+          setMoreOpen(false);
+          moreButtonRef.current?.focus();
+        }
       }
     };
 
@@ -55,7 +118,7 @@ export default function Header() {
       document.removeEventListener('mousedown', onPointerDown);
       document.removeEventListener('keydown', onKeyDown);
     };
-  }, [moreOpen]);
+  }, [moreOpen, productsOpen]);
 
   useEffect(() => {
     if (!open) return undefined;
@@ -128,19 +191,79 @@ export default function Header() {
 
           <nav className="site-header__desktop" aria-label="Primary">
             <ul className="site-header__list">
-              {primaryNav.map((item) => (
-                <li key={item.path}>
-                  <NavLink
-                    to={item.path}
-                    className={({ isActive }) =>
-                      `site-header__link${isActive ? ' is-active' : ''}`
-                    }
-                    end={item.path === '/'}
-                  >
-                    {item.label}
-                  </NavLink>
-                </li>
-              ))}
+              {primaryNav.map((item) => {
+                if (item.path === PRODUCTS_PATH) {
+                  return (
+                    <li
+                      key={item.path}
+                      className="site-header__products"
+                      ref={productsRef}
+                      onMouseEnter={openProductsMenu}
+                      onMouseLeave={scheduleCloseProductsMenu}
+                    >
+                      <button
+                        type="button"
+                        className={`site-header__link site-header__products-btn${
+                          productsOpen ? ' is-active' : ''
+                        }`}
+                        aria-expanded={productsOpen}
+                        aria-controls={productsMenuId}
+                        aria-haspopup="true"
+                        onClick={() => {
+                          setMoreOpen(false);
+                          setProductsOpen((value) => !value);
+                        }}
+                        onFocus={openProductsMenu}
+                      >
+                        {item.label}
+                        <span
+                          className="site-header__chevron"
+                          aria-hidden="true"
+                        />
+                      </button>
+
+                      <div
+                        id={productsMenuId}
+                        className={`site-header__mega${
+                          productsOpen ? ' is-open' : ''
+                        }`}
+                        hidden={!productsOpen}
+                        onMouseEnter={openProductsMenu}
+                        onMouseLeave={scheduleCloseProductsMenu}
+                      >
+                        <div className="site-header__mega-grid">
+                          {productCategoryColumns.map((column, index) => (
+                            <ul
+                              key={`products-col-${index}`}
+                              className="site-header__mega-column"
+                            >
+                              {column.map((category) => (
+                                <li key={category.id}>
+                                  <ProductCategoryLabel item={category} />
+                                </li>
+                              ))}
+                            </ul>
+                          ))}
+                        </div>
+                      </div>
+                    </li>
+                  );
+                }
+
+                return (
+                  <li key={item.path}>
+                    <NavLink
+                      to={item.path}
+                      className={({ isActive }) =>
+                        `site-header__link${isActive ? ' is-active' : ''}`
+                      }
+                      end={item.path === '/'}
+                    >
+                      {item.label}
+                    </NavLink>
+                  </li>
+                );
+              })}
 
               <li className="site-header__more" ref={moreRef}>
                 <button
@@ -152,7 +275,10 @@ export default function Header() {
                   aria-expanded={moreOpen}
                   aria-controls={moreId}
                   aria-haspopup="true"
-                  onClick={() => setMoreOpen((value) => !value)}
+                  onClick={() => {
+                    setProductsOpen(false);
+                    setMoreOpen((value) => !value);
+                  }}
                 >
                   More
                   <span className="site-header__chevron" aria-hidden="true" />
@@ -237,19 +363,44 @@ export default function Header() {
 
         <nav aria-label="Mobile primary">
           <ul className="site-header__mobile-list">
-            {mainNav.map((item) => (
-              <li key={item.path}>
-                <NavLink
-                  to={item.path}
-                  className={({ isActive }) =>
-                    `site-header__mobile-link${isActive ? ' is-active' : ''}`
-                  }
-                  end={item.path === '/'}
-                >
-                  {item.label}
-                </NavLink>
-              </li>
-            ))}
+            {mainNav.map((item) =>
+              item.path === PRODUCTS_PATH ? (
+                <li key={item.path}>
+                  <span className="site-header__mobile-link site-header__mobile-link--label">
+                    {item.label}
+                  </span>
+                  <ul className="site-header__mobile-sub">
+                    {productCategoryColumns.flat().map((category) => (
+                      <li key={category.id}>
+                        {category.href ? (
+                          <a
+                            href={category.href}
+                            target="_blank"
+                            rel="noreferrer"
+                          >
+                            {category.label}
+                          </a>
+                        ) : (
+                          <span>{category.label}</span>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                </li>
+              ) : (
+                <li key={item.path}>
+                  <NavLink
+                    to={item.path}
+                    className={({ isActive }) =>
+                      `site-header__mobile-link${isActive ? ' is-active' : ''}`
+                    }
+                    end={item.path === '/'}
+                  >
+                    {item.label}
+                  </NavLink>
+                </li>
+              ),
+            )}
           </ul>
         </nav>
 

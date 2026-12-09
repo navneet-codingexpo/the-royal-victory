@@ -1,0 +1,227 @@
+.admin-panel {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+.admin-panel__sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 1.25rem 1.1rem;
+  background: #0b1d3a;
+  color: #fff;
+}
+
+.admin-panel__brand-kicker {
+  margin: 0;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #e2c15a;
+}
+
+.admin-panel__brand-name {
+  margin: 0.3rem 0 0;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  line-height: 1.2;
+}
+
+.admin-panel__nav {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.admin-panel__nav-link {
+  display: block;
+  width: 100%;
+  appearance: none;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  padding: 0.7rem 0.8rem;
+  border-radius: 0.55rem;
+  color: rgba(255, 255, 255, 0.82);
+  text-decoration: none;
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.admin-panel__nav-link:hover,
+.admin-panel__nav-link.is-active {
+  background: rgba(212, 175, 55, 0.16);
+  color: #fff;
+}
+
+.admin-panel__sidebar-foot {
+  margin-top: auto;
+  display: grid;
+  gap: 0.65rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.admin-panel__user {
+  margin: 0;
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.admin-panel__logout {
+  appearance: none;
+  border: 1px solid rgba(245, 230, 168, 0.35);
+  background: transparent;
+  color: #f5e6a8;
+  border-radius: 999px;
+  padding: 0.55rem 0.9rem;
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  justify-self: start;
+}
+
+.admin-panel__logout:hover {
+  background: rgba(212, 175, 55, 0.14);
+}
+
+.admin-panel__main {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-width: 0;
+  background: #eef1f6;
+}
+
+.admin-panel__topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding: 1.15rem 1.25rem;
+  background: #fff;
+  border-bottom: 1px solid rgba(11, 29, 58, 0.08);
+}
+
+.admin-panel__eyebrow {
+  margin: 0 0 0.25rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #8a7340;
+}
+
+.admin-panel__topbar h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+  color: #0b1d3a;
+  line-height: 1.2;
+}
+
+.admin-panel__site-link {
+  color: #0b1d3a;
+  font-weight: 700;
+  font-size: 0.88rem;
+  text-decoration: none;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid rgba(11, 29, 58, 0.14);
+  border-radius: 999px;
+  background: #fff;
+}
+
+.admin-panel__site-link:hover {
+  border-color: rgba(212, 175, 55, 0.55);
+  color: #8a7340;
+}
+
+.admin-panel__content {
+  padding: 1.25rem;
+}
+
+.admin-panel__cards {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr;
+}
+
+.admin-card {
+  padding: 1.35rem 1.25rem 1.4rem;
+  background: #fff;
+  border: 1px solid rgba(11, 29, 58, 0.08);
+  border-radius: 0.85rem;
+  box-shadow: 0 10px 24px rgba(11, 29, 58, 0.05);
+}
+
+.admin-card__label {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8a7340;
+}
+
+.admin-card__value {
+  margin: 0.65rem 0 0;
+  font-size: clamp(2.1rem, 4vw, 2.8rem);
+  font-weight: 750;
+  line-height: 1;
+  color: #0b1d3a;
+}
+
+.admin-card__note {
+  margin: 0.7rem 0 0;
+  color: #4a5870;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.admin-panel__placeholder {
+  padding: 1.5rem 1.35rem;
+  background: #fff;
+  border: 1px solid rgba(11, 29, 58, 0.08);
+  border-radius: 0.85rem;
+  box-shadow: 0 10px 24px rgba(11, 29, 58, 0.05);
+}
+
+.admin-panel__placeholder-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  color: #0b1d3a;
+}
+
+.admin-panel__placeholder-text {
+  margin: 0.55rem 0 0;
+  color: #4a5870;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  max-width: 36rem;
+}
+
+@media (min-width: 900px) {
+  .admin-panel {
+    grid-template-columns: 16.5rem minmax(0, 1fr);
+  }
+
+  .admin-panel__sidebar {
+    padding: 1.5rem 1.15rem;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+  }
+
+  .admin-panel__content {
+    padding: 1.5rem 1.6rem 2rem;
+  }
+
+  .admin-panel__cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

@@ -1,4 +1,5 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import AdminLayout from './components/AdminLayout';
 import Layout from './components/Layout';
 import HomePage from './pages/HomePage';
 import AboutPage from './pages/AboutPage';
@@ -9,6 +10,8 @@ import SuccessPage from './pages/SuccessPage';
 import EventsPage from './pages/EventsPage';
 import ResourcesPage from './pages/ResourcesPage';
 import ContactPage from './pages/ContactPage';
+import LoginPage from './pages/LoginPage';
+import DashboardPage from './pages/DashboardPage';
 
 export default function App() {
   return (
@@ -24,8 +27,14 @@ export default function App() {
           <Route path="events-media" element={<EventsPage />} />
           <Route path="resources" element={<ResourcesPage />} />
           <Route path="contact" element={<ContactPage />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
+          <Route path="login" element={<LoginPage />} />
         </Route>
+
+        <Route element={<AdminLayout />}>
+          <Route path="dashboard" element={<DashboardPage />} />
+        </Route>
+
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>
   );

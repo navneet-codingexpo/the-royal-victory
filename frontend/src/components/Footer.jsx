@@ -59,6 +59,9 @@ export default function Footer() {
                   <Link to={item.path}>{item.label}</Link>
                 </li>
               ))}
+              <li>
+                <Link to="/login">Login</Link>
+              </li>
             </ul>
           </div>
         </div>
