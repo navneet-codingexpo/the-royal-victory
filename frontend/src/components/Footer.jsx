@@ -80,11 +80,24 @@ export default function Footer() {
                 </a>
               </li>
             )}
+            {brand.contact.addressLines?.length > 0 && (
+              <li className="site-footer__address">
+                <span className="site-footer__contact-label">
+                  {brand.contact.addressLabel || 'Address'}
+                </span>
+                {brand.contact.addressCompany && (
+                  <strong className="site-footer__address-company">
+                    {brand.contact.addressCompany}
+                  </strong>
+                )}
+                <address>
+                  {brand.contact.addressLines.map((line) => (
+                    <span key={line}>{line}</span>
+                  ))}
+                </address>
+              </li>
+            )}
           </ul>
-          <Link to="/contact" className="site-footer__form-link">
-            Open contact form
-            <span aria-hidden="true">→</span>
-          </Link>
         </div>
       </div>
 

@@ -26,7 +26,7 @@ export const brand = {
 
   // === Contact (leave empty to hide on the site) ===
   contact: {
-    email: 'info@teamroyalvictory.com',
+    email: 'teamroyalvictory@gmail.com',
     phone: '+91-7303095509',
     whatsapp: '', // PLACEHOLDER: digits only or full URL
     addressLines: [

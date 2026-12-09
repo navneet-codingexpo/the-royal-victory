@@ -229,8 +229,13 @@ export default function ContactPage() {
                 )}
                 {brand.contact.addressLines?.length > 0 && (
                   <div>
-                    <dt>Address</dt>
+                    <dt>{brand.contact.addressLabel || 'Address'}</dt>
                     <dd>
+                      {brand.contact.addressCompany && (
+                        <strong className="contact-address-company">
+                          {brand.contact.addressCompany}
+                        </strong>
+                      )}
                       {brand.contact.addressLines.map((line) => (
                         <span key={line} className="contact-address-line">
                           {line}

@@ -112,6 +112,13 @@
   outline-offset: 2px;
 }
 
+.contact-address-company {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: var(--color-navy);
+  font-weight: 700;
+}
+
 .contact-address-line {
   display: block;
 }

@@ -16,10 +16,16 @@ export const brand = {
   },
 
   contact: {
-    email: 'info@teamroyalvictory.com',
+    email: 'teamroyalvictory@gmail.com',
     phone: '+91-7303095509',
     whatsapp: '',
-    addressLines: [],
+    addressLabel: 'Corporate Office',
+    addressCompany: 'Asclepius Wellness Private Limited',
+    addressLines: [
+      'Plot No. 18, Pocket-8, Block-C,',
+      'Near Shriram Finance, Sector-17,',
+      'Dwarka, New Delhi - 110075',
+    ],
     hours: '',
   },
 
@@ -33,31 +39,57 @@ export const brand = {
 
   leadership: [
     {
+      id: 'pranav-kumar-pandey',
+      name: 'Mr. Pranav Kumar Pandey',
+      role: 'AWPL Crown Diamond',
+      bio: '',
+      photo: '/team/pranav-kumar-pandey.jpg',
+      photoAlt: 'Portrait of Mr. Pranav Kumar Pandey, AWPL Crown Diamond',
+    },
+    {
+      id: 'hira-kumar',
+      name: 'Mr. Hira Kumar',
+      role: 'AWPL Blue Diamond',
+      bio: '',
+      photo: '/team/hira-kumar.jpg',
+      photoAlt: 'Portrait of Mr. Hira Kumar, AWPL Blue Diamond',
+    },
+    {
+      id: 'basant-sharma',
+      name: 'Mr. Basant Sharma',
+      role: 'AWPL Ruby Star Leader',
+      bio: '',
+      photo: '/team/basant-sharma.jpg',
+      photoAlt: 'Portrait of Mr. Basant Sharma, AWPL Ruby Star Leader',
+    },
+    {
       id: 'durganand-yadav',
-      name: 'Durganand Yadav',
-      role: 'Executive Director',
-      bio: 'Guiding The Royal Victory’s education vision, leadership development focus, and pan-India community initiatives.',
-      photo: '/team/durganand-yadav-photo.png',
-      photoAlt: 'Portrait of Durganand Yadav, Executive Director',
+      name: 'Mr. Durganand Yadav',
+      role: 'Entrepreneur & Business Coach',
+      bio: '',
+      photo: '/team/durganand-yadav-leader.jpg',
+      photoAlt: 'Portrait of Mr. Durganand Yadav, Entrepreneur and Business Coach',
     },
     {
       id: 'archana-kumari',
-      name: 'Archana Kumari',
-      role: 'Executive Director',
-      bio: 'Leading community culture, member support, and learning experiences that help teams grow with clarity and confidence.',
-      photo: '/team/archana-kumari-photo.png',
-      photoAlt: 'Portrait of Archana Kumari, Executive Director',
+      name: 'Mrs. Archana Kumari',
+      role: 'AWPL Entrepreneur',
+      bio: '',
+      photo: '/team/archana-kumari-leader.jpg',
+      photoAlt: 'Portrait of Mrs. Archana Kumari, AWPL Entrepreneur',
     },
   ],
 };
 
 export function hasContactDetails() {
-  const { email, phone, whatsapp, addressLines, hours } = brand.contact;
+  const { email, phone, whatsapp, addressLines, hours, addressCompany } =
+    brand.contact;
   return Boolean(
     email ||
       phone ||
       whatsapp ||
       hours ||
+      addressCompany ||
       (addressLines && addressLines.length > 0),
   );
 }

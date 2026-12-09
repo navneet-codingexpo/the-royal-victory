@@ -11,7 +11,8 @@ export default function Logo({
   tone = 'on-light',
   to = '/',
 }) {
-  const src = tone === 'on-dark' ? '/logo-footer.png' : '/logo.png';
+  // Same official wordmark for light and dark surfaces (footer uses a light plate).
+  const src = '/logo.png';
 
   const content = (
     <span className={`logo logo--${tone} logo--${variant}`}>

@@ -59,9 +59,17 @@
   padding-block: 3rem 2.5rem;
 }
 
+.site-footer__brand .logo-link {
+  display: inline-flex;
+  padding: 0.55rem 0.75rem;
+  border-radius: 0.75rem;
+  background: #fff;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+}
+
 .site-footer__brand .logo-image {
-  /* Footer logo ships on black — blend into navy footer */
-  mix-blend-mode: lighten;
+  height: 3.6rem;
+  max-width: min(18rem, 70vw);
 }
 
 .site-footer__blurb {
@@ -117,7 +125,6 @@
 }
 
 .site-footer__list a:focus-visible,
-.site-footer__form-link:focus-visible,
 .site-footer__contact-list a:focus-visible {
   outline: 2px solid var(--color-gold);
   outline-offset: 3px;
@@ -155,24 +162,25 @@
   color: var(--color-gold-soft);
 }
 
-.site-footer__form-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  margin-top: 1.35rem;
-  padding: 0.7rem 1rem;
-  border-radius: 999px;
-  border: 1px solid rgba(245, 230, 168, 0.35);
-  color: var(--color-gold-soft);
-  text-decoration: none;
+.site-footer__address-company {
+  display: block;
+  color: #fff;
+  font-size: 0.95rem;
   font-weight: 700;
-  font-size: 0.9rem;
-  transition: background-color 160ms ease, border-color 160ms ease;
+  line-height: 1.4;
 }
 
-.site-footer__form-link:hover {
-  background: rgba(212, 175, 55, 0.12);
-  border-color: var(--color-gold);
+.site-footer__address address {
+  display: grid;
+  gap: 0.15rem;
+  font-style: normal;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.site-footer__address address span {
+  display: block;
 }
 
 .site-footer__bottom {

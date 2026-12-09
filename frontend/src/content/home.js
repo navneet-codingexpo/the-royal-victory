@@ -6,167 +6,172 @@
 
 export const homeContent = {
   hero: {
-    eyebrow: 'Direct selling education & community',
-    headline: 'Build clarity. Grow leaders. Strengthen your team.',
-    introduction:
-      'The Royal Victory helps direct selling professionals learn practical skills, develop leadership habits, and grow supportive communities—step by step.',
-    primaryCta: { label: 'About Us', to: '/about' },
+    eyebrow:
+      'Direct Selling Business Coach • Team Leadership • Growth Strategies • Mentorship',
+    brandLine1: 'TEAM ROYAL VICTORY',
+    brandLine2: 'DREAM RIDERS',
+    headlineLines: ['Dream beyond limits.', 'Rise with purpose.'],
+    positioning: 'New Age Direct Selling Business Multiplication System',
+    support: 'Empowering People • Developing Leaders • Growing Together',
+    primaryCta: { label: 'Join Our Team', to: '/learning-development' },
     secondaryCta: { label: 'Contact Us', to: '/contact' },
+    slides: [
+      {
+        id: 'slide-gala',
+        src: '/hero-slides/slide-gala.jpg',
+        position: '58% 40%',
+      },
+      {
+        id: 'slide-team',
+        src: '/hero-slides/slide-team.jpg',
+        position: '55% 42%',
+      },
+    ],
+    slideIntervalMs: 5500,
   },
 
-  /**
-   * Counter strip — PLACEHOLDER values until leadership confirms real figures.
-   * Replace `value` fields with approved numbers before launch.
-   */
   stats: {
-    title: 'Growing with purpose',
-    intro: 'A snapshot of our focus. Final numbers will be published once confirmed.',
+    title: 'Asclepius Wellness – Key Achievements',
+    intro: 'A legacy of leadership. A scale of opportunity. A journey of growth.',
+    closing: 'Building leaders. Expanding opportunities. Inspiring growth.',
     items: [
       {
-        id: 'stat-years',
-        value: 10,
+        id: 'stat-diamond',
+        value: 750,
         suffix: '+',
-        label: 'Years of community work',
-        note: 'Placeholder — confirm founding timeline',
+        label: 'Diamond Leaders',
       },
       {
-        id: 'stat-sessions',
-        value: 100,
-        suffix: '+',
-        label: 'Learning sessions hosted',
-        note: 'Placeholder — replace with approved count',
-      },
-      {
-        id: 'stat-members',
+        id: 'stat-car',
         value: 500,
         suffix: '+',
-        label: 'Members supported',
-        note: 'Placeholder — replace with approved count',
+        label: 'Luxury Car Achievers',
       },
       {
-        id: 'stat-cities',
+        id: 'stat-experience',
         value: 12,
         suffix: '+',
-        label: 'Cities connected',
-        note: 'Placeholder — replace with approved count',
+        unit: 'Years',
+        label: 'Industry Experience',
+      },
+      {
+        id: 'stat-presence',
+        display: 'PAN',
+        unit: 'INDIA',
+        label: 'Business Presence & Exposure',
+      },
+      {
+        id: 'stat-team',
+        value: 100000,
+        suffix: '+',
+        label: 'Active Associated Team Members',
       },
     ],
   },
 
   introStory: {
+    eyebrow: 'Team Royal Victory Dream Riders',
     title: 'Learning that strengthens real teams',
-    text: 'The Royal Victory brings structure to direct selling education—so members can practise communication, leadership, and community habits with clarity instead of guesswork.',
-    points: [
-      { id: 'is-1', icon: 'leadership', label: 'Leadership growth' },
-      { id: 'is-2', icon: 'growth', label: 'Sales conversations' },
-      { id: 'is-3', icon: 'spark', label: 'Public speaking confidence' },
-      { id: 'is-4', icon: 'education', label: 'Personal development' },
+    lead:
+      'We turn ambition into a clear path—so people can practise leadership, communication, and community habits with structure instead of guesswork.',
+    paragraphs: [
+      'Direct selling grows strongest when members learn together: how to speak with clarity, guide with confidence, and build teams that support one another over time.',
+      'Our programmes are designed for everyday application—sessions you can use in conversations, meetings, mentorship, and the next step of your leadership journey.',
     ],
-    cta: { label: 'Read our story', to: '/about' },
+    quote:
+      'Success begins with people and grows through vision, leadership, and teamwork.',
+    pillars: [
+      {
+        id: 'is-1',
+        icon: 'leadership',
+        title: 'Leadership growth',
+        text: 'Habits that help emerging leaders take responsibility and guide others with confidence.',
+      },
+      {
+        id: 'is-2',
+        icon: 'growth',
+        title: 'Sales conversations',
+        text: 'Practical communication skills for clearer product talks and stronger follow-through.',
+      },
+      {
+        id: 'is-3',
+        icon: 'spark',
+        title: 'Public speaking',
+        text: 'Stage presence and meeting confidence—so members can present with calm authority.',
+      },
+      {
+        id: 'is-4',
+        icon: 'education',
+        title: 'Personal development',
+        text: 'Mindset, discipline, and continuous learning that compound into long-term progress.',
+      },
+    ],
+    primaryCta: { label: 'Read our story', to: '/about' },
   },
 
   whatWeDo: {
     title: 'What We Do',
-    intro:
-      'We focus on education, training, and community development for people building careers in direct selling.',
-    items: [
-      {
-        id: 'education',
-        icon: 'education',
-        title: 'Education',
-        description:
-          'Clear learning paths that explain industry fundamentals, ethical selling, and sustainable team growth.',
-      },
-      {
-        id: 'training',
-        icon: 'training',
-        title: 'Training',
-        description:
-          'Workshops and practice sessions designed to improve communication, presentation, and leadership skills.',
-      },
-      {
-        id: 'community',
-        icon: 'community',
-        title: 'Community Development',
-        description:
-          'Spaces where members encourage one another, share progress, and stay accountable to shared goals.',
-      },
+    tagline: 'We Empower People. Develop Leaders. Build Teams. Multiply Possibilities.',
+    paragraphs: [
+      'At TEAM ROYAL VICTORY DREAM RIDERS, we believe that success begins with people and grows through vision, leadership and teamwork.',
+      'We empower individuals to discover their potential, develop an entrepreneurial mindset and explore new business opportunities. We nurture emerging leaders through learning and mentorship, build strong teams through collaboration and shared purpose, and promote structured business systems that create opportunities for collective growth and development.',
+      'Our focus is not just on building a business, but on building capable individuals, confident leaders and a strong community where everyone gets the opportunity to learn, contribute and grow together.',
     ],
   },
 
   /**
-   * Learning pathways — original wording for The Royal Victory.
-   * Inspired by common training themes; not copied from any reference site.
+   * Our Approach — progressive development framework.
    */
   programs: {
-    eyebrow: 'Learning pathways',
-    title: 'Eight pathways built for everyday direct sellers',
-    intro:
-      'From first conversations to leadership habits—each pathway is designed to be practical, ethical, and easy to revisit.',
+    eyebrow: 'Our Approach',
+    title:
+      'A Structured Pathway to Personal Growth, Leadership Excellence and Business Multiplication.',
+    paragraphs: [
+      'We believe that meaningful business development requires more than motivation. It requires the right mindset, practical knowledge, consistent action, effective mentorship and a structured system.',
+      'Our approach is built around a progressive development framework that encourages individuals to learn, apply, lead, collaborate and grow.',
+    ],
     items: [
       {
         id: 'prog-01',
-        icon: 'spark',
-        title: 'Why Direct Selling?',
+        icon: 'vision',
+        title: 'Discover – Recognise Opportunities',
         description:
-          'Understand the model with clear language—how relationships, product knowledge, and consistency create a sustainable path.',
-        to: '/business-opportunity',
+          'Develop business awareness, understand the direct selling model and identify opportunities for personal and professional development.',
       },
       {
         id: 'prog-02',
-        icon: 'leadership',
-        title: 'Leadership Development',
+        icon: 'education',
+        title: 'Learn – Build Knowledge & Skills',
         description:
-          'Learn how to guide people with structure, empathy, and accountability—so teams grow with trust, not pressure.',
-        to: '/learning-development',
+          'Strengthen business understanding, product knowledge, communication, presentation and essential professional capabilities through structured learning.',
       },
       {
         id: 'prog-03',
-        icon: 'spark',
-        title: 'Public Speaking Confidence',
+        icon: 'lightbulb',
+        title: 'Develop – Cultivate the Mindset',
         description:
-          'Build presence for meetings and stage moments: clearer delivery, calmer nerves, and messages people remember.',
-        to: '/learning-development',
+          'Build entrepreneurial thinking, self-confidence, discipline, goal orientation and a commitment to continuous improvement.',
       },
       {
         id: 'prog-04',
-        icon: 'clarity',
-        title: 'Goals & Follow-Through',
+        icon: 'community',
+        title: 'Build – Create Strong Teams',
         description:
-          'Turn ambition into weekly actions—set targets you can measure and habits you can keep.',
-        to: '/learning-development',
+          'Develop meaningful relationships, encourage collaboration and establish a supportive team culture built on trust and shared purpose.',
       },
       {
         id: 'prog-05',
-        icon: 'growth',
-        title: 'Conversation to Commitment',
+        icon: 'guide',
+        title: 'Lead – Nurture Leadership',
         description:
-          'Practise prospecting, presenting, and closing with honesty—helpful dialogue instead of hard selling.',
-        to: '/learning-development',
+          'Develop individuals who can take responsibility, guide others, make informed decisions and contribute to team development.',
       },
       {
         id: 'prog-06',
-        icon: 'shield',
-        title: 'Mindset for Long-Term Victory',
+        icon: 'network',
+        title: 'Multiply – Strengthen Business Systems',
         description:
-          'Strengthen discipline, resilience, and daily preparation so progress continues after the excitement fades.',
-        to: '/learning-development',
-      },
-      {
-        id: 'prog-07',
-        icon: 'community',
-        title: 'Sales & Communication Craft',
-        description:
-          'Improve listening, storytelling, and follow-up so every conversation feels respectful and purposeful.',
-        to: '/learning-development',
-      },
-      {
-        id: 'prog-08',
-        icon: 'training',
-        title: 'Personal Mentorship Conversations',
-        description:
-          'Request guided one-to-one support when you need clarity on next steps, habits, or team challenges.',
-        to: '/contact',
+          'Encourage knowledge sharing, consistent business practices, mentorship and repeatable processes that support team development and business growth.',
       },
     ],
   },
@@ -215,86 +220,136 @@ export const homeContent = {
       {
         id: 'gal-1',
         src: '/gallery/01.jpg',
-        alt: 'Leadership conference session with audience',
+        alt: 'Health awareness programme in a packed banquet hall',
         caption: 'Leadership conference',
       },
       {
         id: 'gal-2',
         src: '/gallery/02.jpg',
-        alt: 'Team workshop and training discussion',
-        caption: 'Training workshop',
+        alt: 'Health awareness seminar with leaders on stage',
+        caption: 'Health Seminar',
       },
       {
         id: 'gal-3',
         src: '/gallery/03.jpg',
-        alt: 'Recognition and celebration evening',
+        alt: 'Stage recognition ceremony with bouquet and honour',
         caption: 'Recognition evening',
       },
       {
         id: 'gal-4',
-        src: '/gallery/04.png',
-        alt: 'Interactive seminar with seated members',
+        src: '/gallery/04.jpg',
+        alt: 'Fighter Success System health awareness seminar audience',
         caption: 'Member seminar',
       },
       {
         id: 'gal-5',
-        src: '/gallery/05.png',
-        alt: 'Business meeting and learning circle',
+        src: '/gallery/05.jpg',
+        alt: 'Team members together in an office learning session',
         caption: 'Learning circle',
       },
       {
         id: 'gal-6',
-        src: '/gallery/06.png',
-        alt: 'Large community gathering in conference hall',
+        src: '/gallery/06.jpg',
+        alt: 'Large community gathering with certificates held high',
         caption: 'Community gathering',
       },
     ],
   },
 
   featuredEvents: {
-    title: 'Upcoming gatherings',
-    intro: 'A preview of community programmes. Full calendar lives on Events & Media.',
+    title: 'Gatherings calendar',
+    intro:
+      'Browse upcoming and past programmes. Filter by date, then open Events & Media for the full calendar.',
     cta: { label: 'View all events', to: '/events-media' },
     registerTo: '/contact',
     /**
-     * Dummy sample events for layout — replace with approved dates and venues.
+     * Sample events with ISO dates for filtering — replace with approved schedule.
+     * Status is derived from today's date (upcoming = today or later).
      */
     items: [
       {
         id: 'fe-1',
-        dateLabel: '12 Apr 2026',
+        date: '2026-04-12',
         title: 'Leadership orientation session',
         place: 'Andheri West, Mumbai',
       },
       {
         id: 'fe-2',
-        dateLabel: '26 Apr 2026',
+        date: '2026-04-26',
         title: 'Product knowledge workshop',
         place: 'Connaught Place, New Delhi',
       },
       {
         id: 'fe-3',
-        dateLabel: '10 May 2026',
+        date: '2026-05-10',
         title: 'Community recognition evening',
         place: 'Banjara Hills, Hyderabad',
       },
       {
         id: 'fe-4',
-        dateLabel: '24 May 2026',
+        date: '2026-05-24',
         title: 'New member welcome meetup',
         place: 'Koramangala, Bengaluru',
       },
       {
         id: 'fe-5',
-        dateLabel: '07 Jun 2026',
+        date: '2026-06-07',
         title: 'Sales conversation practice lab',
         place: 'SG Highway, Ahmedabad',
       },
       {
         id: 'fe-6',
-        dateLabel: '21 Jun 2026',
+        date: '2026-06-21',
         title: 'Public speaking clinic',
         place: 'Salt Lake, Kolkata',
+      },
+      {
+        id: 'fe-7',
+        date: '2026-10-18',
+        title: 'Pan-India leaders roundtable',
+        place: 'Bandra Kurla Complex, Mumbai',
+      },
+      {
+        id: 'fe-8',
+        date: '2026-11-22',
+        title: 'Year-end recognition gala',
+        place: 'India Habitat Centre, New Delhi',
+      },
+      {
+        id: 'fe-9',
+        date: '2026-12-20',
+        title: 'Winter leadership intensive',
+        place: 'Jubilee Hills, Hyderabad',
+      },
+      {
+        id: 'fe-10',
+        date: '2027-01-17',
+        title: 'New year orientation meetup',
+        place: 'Indiranagar, Bengaluru',
+      },
+      {
+        id: 'fe-11',
+        date: '2027-02-14',
+        title: 'Communication mastery workshop',
+        place: 'Satellite, Ahmedabad',
+      },
+      {
+        id: 'fe-12',
+        date: '2027-03-08',
+        title: 'Women in leadership gathering',
+        place: 'Park Street, Kolkata',
+      },
+      {
+        id: 'fe-13',
+        date: '2027-03-22',
+        title: 'Team culture & mentorship forum',
+        place: 'Civil Lines, Jaipur',
+      },
+      {
+        id: 'fe-14',
+        date: '2027-04-05',
+        title: 'Pan-India growth summit',
+        place: 'Anna Salai, Chennai',
       },
     ],
   },

@@ -20,7 +20,7 @@ export const mainNav = [
 export const primaryNav = [
   { label: 'Home', path: '/' },
   { label: 'About', path: '/about' },
-  { label: 'Business', path: '/business-opportunity' },
+  { label: 'Business Opportunity', path: '/business-opportunity' },
   { label: 'Products', path: '/products-wellness' },
   { label: 'Learning', path: '/learning-development' },
 ];
