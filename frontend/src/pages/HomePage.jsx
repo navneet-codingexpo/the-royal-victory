@@ -208,48 +208,72 @@ export default function HomePage() {
       </section>
 
       <section className="section intro-story" aria-labelledby="intro-story-heading">
+        <div className="intro-story__glow" aria-hidden="true" />
         <div className="container intro-story__shell">
           <div className="intro-story__copy">
-            <SectionHeading
-              id="intro-story-heading"
-              eyebrow={introStory.eyebrow}
-              title={introStory.title}
-            />
-            <p className="intro-story__lead">{introStory.lead}</p>
+            <p className="intro-story__watermark" aria-hidden="true">
+              Learn
+            </p>
+            <p className="intro-story__eyebrow">{introStory.eyebrow}</p>
+            <h2 id="intro-story-heading" className="intro-story__title">
+              {introStory.title}
+            </h2>
+
+            <ul className="intro-story__principles">
+              {introStory.principles.map((principle, index) => (
+                <li key={principle}>
+                  <span className="intro-story__principle-mark" aria-hidden="true">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <span>{principle}</span>
+                </li>
+              ))}
+            </ul>
+
             <div className="intro-story__body">
               {introStory.paragraphs.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
             </div>
-            <blockquote className="intro-story__quote">
-              <p>{introStory.quote}</p>
-            </blockquote>
+
+            <div className="intro-story__mantra-wrap">
+              <p className="intro-story__mantra">{introStory.closing}</p>
+            </div>
+
             <div className="intro-story__actions">
               <Button to={introStory.primaryCta.to}>{introStory.primaryCta.label}</Button>
             </div>
           </div>
 
-          <div className="intro-story__pillars" role="list">
-            {introStory.pillars.map((pillar, index) => (
-              <article
-                key={pillar.id}
-                className="intro-story__pillar"
-                role="listitem"
-                style={{ '--pillar-delay': `${index * 80}ms` }}
-              >
-                <span className="intro-story__pillar-index" aria-hidden="true">
-                  {String(index + 1).padStart(2, '0')}
-                </span>
-                <span className="intro-story__icon" aria-hidden="true">
-                  <Icon name={pillar.icon} />
-                </span>
-                <div>
-                  <h3>{pillar.title}</h3>
-                  <p>{pillar.text}</p>
-                </div>
-              </article>
-            ))}
-          </div>
+          <aside className="intro-story__panel" aria-label={introStory.focusTitle}>
+            <div className="intro-story__panel-head">
+              <p className="intro-story__panel-label">{introStory.focusTitle}</p>
+              <span className="intro-story__panel-count" aria-hidden="true">
+                06
+              </span>
+            </div>
+            <div className="intro-story__pillars" role="list">
+              {introStory.pillars.map((pillar, index) => (
+                <article
+                  key={pillar.id}
+                  className="intro-story__pillar"
+                  role="listitem"
+                  style={{ '--pillar-delay': `${index * 60}ms` }}
+                >
+                  <span className="intro-story__pillar-index" aria-hidden="true">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <span className="intro-story__icon" aria-hidden="true">
+                    <Icon name={pillar.icon} />
+                  </span>
+                  <div className="intro-story__pillar-copy">
+                    <h3>{pillar.title}</h3>
+                    <p>{pillar.text}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </aside>
         </div>
       </section>
 

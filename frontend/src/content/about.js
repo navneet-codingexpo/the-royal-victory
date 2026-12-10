@@ -111,7 +111,7 @@ export const aboutContent = {
   },
 
   leadership: {
-    title: 'Core Leader',
+    title: 'Meet Our Leadership Team',
     intro:
       'Meet the core leaders guiding Team Royal Victory Dream Riders with vision, mentorship, and business excellence.',
   },

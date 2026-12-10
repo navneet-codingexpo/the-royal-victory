@@ -45,6 +45,7 @@ export const brand = {
       bio: '',
       photo: '/team/pranav-kumar-pandey.jpg',
       photoAlt: 'Portrait of Mr. Pranav Kumar Pandey, AWPL Crown Diamond',
+      photoPosition: 'center 12%',
     },
     {
       id: 'hira-kumar',
@@ -53,14 +54,16 @@ export const brand = {
       bio: '',
       photo: '/team/hira-kumar.jpg',
       photoAlt: 'Portrait of Mr. Hira Kumar, AWPL Blue Diamond',
+      photoPosition: 'center 14%',
     },
     {
       id: 'basant-sharma',
       name: 'Mr. Basant Sharma',
-      role: 'AWPL Ruby Star Leader',
+      role: 'AWPL Ruby Star',
       bio: '',
       photo: '/team/basant-sharma.jpg',
-      photoAlt: 'Portrait of Mr. Basant Sharma, AWPL Ruby Star Leader',
+      photoAlt: 'Portrait of Mr. Basant Sharma, AWPL Ruby Star',
+      photoPosition: 'center 10%',
     },
     {
       id: 'durganand-yadav',
@@ -69,6 +72,7 @@ export const brand = {
       bio: '',
       photo: '/team/durganand-yadav-leader.jpg',
       photoAlt: 'Portrait of Mr. Durganand Yadav, Entrepreneur and Business Coach',
+      photoPosition: 'center 18%',
     },
     {
       id: 'archana-kumari',
@@ -77,6 +81,7 @@ export const brand = {
       bio: '',
       photo: '/team/archana-kumari-leader.jpg',
       photoAlt: 'Portrait of Mrs. Archana Kumari, AWPL Entrepreneur',
+      photoPosition: 'center 16%',
     },
   ],
 };

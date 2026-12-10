@@ -189,16 +189,23 @@ export default function AboutPage() {
           <div className="core-leaders__row">
             {brand.leadership.map((person) => (
               <article key={person.id} className="core-leader-tile">
-                <div className="core-leader-tile__photo">
+                <div className="core-leader-tile__avatar">
+                  <span className="core-leader-tile__ring" aria-hidden="true" />
                   <img
                     src={person.photo}
                     alt={person.photoAlt || person.name}
-                    width="360"
-                    height="420"
+                    width="320"
+                    height="320"
+                    style={
+                      person.photoPosition
+                        ? { objectPosition: person.photoPosition }
+                        : undefined
+                    }
                   />
                 </div>
                 <div className="core-leader-tile__meta">
                   <h3>{person.name}</h3>
+                  <span className="core-leader-tile__divider" aria-hidden="true" />
                   {person.role ? <p>{person.role}</p> : null}
                   {person.bio ? (
                     <p className="core-leader-tile__bio">{person.bio}</p>

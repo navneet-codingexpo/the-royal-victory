@@ -268,14 +268,12 @@
 .core-leaders {
   position: relative;
   overflow: hidden;
-  background:
-    radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.1), transparent 42%),
-    linear-gradient(180deg, #fbf8f2 0%, #f1ebe1 100%);
+  background: #f4efe6;
 }
 
 .core-leaders__header {
   max-width: 38rem;
-  margin: 0 auto 2.5rem;
+  margin: 0 auto 2.35rem;
   text-align: center;
 }
 
@@ -285,7 +283,7 @@
   font-weight: 700;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--color-gold-deep);
+  color: #c8a850;
 }
 
 .core-leaders__title {
@@ -314,21 +312,23 @@
 
 .core-leaders__row {
   display: grid;
-  gap: 1.15rem;
+  gap: 1.1rem;
   grid-template-columns: 1fr;
 }
 
 .core-leader-tile {
   display: grid;
   grid-template-rows: auto 1fr;
-  gap: 0;
+  gap: 1.15rem;
+  align-content: start;
   text-align: center;
   min-width: 0;
+  min-height: 100%;
+  padding: 1.65rem 0.95rem 1.55rem;
   background: #fff;
-  border: 1px solid rgba(11, 29, 58, 0.06);
-  box-shadow:
-    0 10px 28px rgba(11, 29, 58, 0.06),
-    0 1px 0 rgba(255, 255, 255, 0.8) inset;
+  border: 1.5px solid #d4b45f;
+  border-radius: 0.7rem;
+  box-shadow: 0 6px 18px rgba(11, 29, 58, 0.06);
   transition:
     transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 280ms ease,
@@ -336,96 +336,79 @@
 }
 
 .core-leader-tile:hover {
-  transform: translateY(-6px);
-  border-color: rgba(200, 168, 80, 0.45);
-  box-shadow:
-    0 18px 36px rgba(11, 29, 58, 0.12),
-    0 0 0 1px rgba(200, 168, 80, 0.2);
+  transform: translateY(-4px);
+  border-color: #c9a84a;
+  box-shadow: 0 14px 28px rgba(11, 29, 58, 0.1);
 }
 
-.core-leader-tile__photo {
+.core-leader-tile__avatar {
   position: relative;
+  width: min(82%, 10.25rem);
+  aspect-ratio: 1;
+  margin: 0.2rem auto 0;
+  border-radius: 50%;
   overflow: hidden;
-  aspect-ratio: 4 / 5;
-  background: linear-gradient(160deg, #1a2f4d, #0d1f3c);
+  background: #ffffff;
+  border: 3px solid #c9a84a;
+  box-shadow:
+    0 0 0 3px #fff,
+    0 0 0 5px #d4b45f;
 }
 
-.core-leader-tile__photo::before {
-  content: '';
+.core-leader-tile__ring {
   position: absolute;
-  inset: 0.45rem;
-  z-index: 2;
-  pointer-events: none;
-  border: 1px solid rgba(226, 193, 90, 0.55);
-  opacity: 0.85;
-  transition: opacity 280ms ease, inset 280ms ease;
-}
-
-.core-leader-tile:hover .core-leader-tile__photo::before {
-  opacity: 1;
-}
-
-.core-leader-tile__photo::after {
-  content: '';
-  position: absolute;
-  inset: auto 0 0;
-  height: 42%;
+  inset: 4px;
   z-index: 1;
+  border-radius: 50%;
+  border: 1px solid rgba(201, 168, 74, 0.45);
   pointer-events: none;
-  background: linear-gradient(180deg, transparent, rgba(8, 18, 36, 0.45));
 }
 
-.core-leader-tile__photo img {
+.core-leader-tile__avatar img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center top;
+  object-position: center 14%;
   transition: transform 560ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.core-leader-tile:hover .core-leader-tile__photo img {
-  transform: scale(1.06);
+.core-leader-tile:hover .core-leader-tile__avatar img {
+  transform: scale(1.05);
 }
 
 .core-leader-tile__meta {
   display: grid;
-  gap: 0.35rem;
+  gap: 0.45rem;
+  justify-items: center;
   align-content: start;
-  padding: 1rem 0.7rem 1.15rem;
-  background:
-    linear-gradient(180deg, #fff 0%, #fbf7ef 100%);
+  padding: 0 0.2rem;
 }
 
 .core-leader-tile__meta h3 {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(0.92rem, 1.35vw, 1.12rem);
+  font-size: clamp(0.98rem, 1.35vw, 1.14rem);
+  font-weight: 700;
   line-height: 1.25;
-  color: var(--color-navy);
+  color: #0b1d3a;
+}
+
+.core-leader-tile__divider {
+  display: block;
+  width: 2rem;
+  height: 1px;
+  background: #c8a850;
 }
 
 .core-leader-tile__meta > p {
   margin: 0;
-  position: relative;
-  padding-top: 0.55rem;
   font-size: 0.66rem;
   font-weight: 700;
-  letter-spacing: 0.07em;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
   color: #c8a850;
-  line-height: 1.4;
-}
-
-.core-leader-tile__meta > p::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 50%;
-  width: 1.6rem;
-  height: 1px;
-  transform: translateX(-50%);
-  background: linear-gradient(90deg, transparent, #c8a850, transparent);
+  line-height: 1.45;
 }
 
 .core-leader-tile__bio {

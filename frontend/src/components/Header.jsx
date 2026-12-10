@@ -231,19 +231,21 @@ export default function Header() {
                         onMouseEnter={openProductsMenu}
                         onMouseLeave={scheduleCloseProductsMenu}
                       >
-                        <div className="site-header__mega-grid">
-                          {productCategoryColumns.map((column, index) => (
-                            <ul
-                              key={`products-col-${index}`}
-                              className="site-header__mega-column"
-                            >
-                              {column.map((category) => (
-                                <li key={category.id}>
-                                  <ProductCategoryLabel item={category} />
-                                </li>
-                              ))}
-                            </ul>
-                          ))}
+                        <div className="site-header__mega-inner">
+                          <div className="site-header__mega-grid">
+                            {productCategoryColumns.map((column, index) => (
+                              <ul
+                                key={`products-col-${index}`}
+                                className="site-header__mega-column"
+                              >
+                                {column.map((category) => (
+                                  <li key={category.id}>
+                                    <ProductCategoryLabel item={category} />
+                                  </li>
+                                ))}
+                              </ul>
+                            ))}
+                          </div>
                         </div>
                       </div>
                     </li>

@@ -72,41 +72,56 @@ export const homeContent = {
   introStory: {
     eyebrow: 'Team Royal Victory Dream Riders',
     title: 'Learning that strengthens real teams',
-    lead:
-      'We turn ambition into a clear path—so people can practise leadership, communication, and community habits with structure instead of guesswork.',
-    paragraphs: [
-      'Direct selling grows strongest when members learn together: how to speak with clarity, guide with confidence, and build teams that support one another over time.',
-      'Our programmes are designed for everyday application—sessions you can use in conversations, meetings, mentorship, and the next step of your leadership journey.',
+    principles: [
+      'Knowledge builds confidence.',
+      'Training develops capabilities.',
+      'Leadership multiplies potential.',
     ],
-    quote:
-      'Success begins with people and grows through vision, leadership, and teamwork.',
+    paragraphs: [
+      'At TEAM ROYAL VICTORY – DREAM RIDERS, learning goes beyond theory. We focus on practical knowledge, structured training and continuous development that help individuals become confident business partners and responsible leaders.',
+      'Through focused learning sessions, personal mentorship and team development programmes, we create an environment where people learn, practise, improve and grow together.',
+    ],
+    focusTitle: 'Our Learning & Development Focus',
     pillars: [
       {
         id: 'is-1',
-        icon: 'leadership',
-        title: 'Leadership growth',
-        text: 'Habits that help emerging leaders take responsibility and guide others with confidence.',
+        icon: 'education',
+        title: 'Business & Product Knowledge',
+        text: 'Understand the business platform, products and customer value.',
       },
       {
         id: 'is-2',
-        icon: 'growth',
-        title: 'Sales conversations',
-        text: 'Practical communication skills for clearer product talks and stronger follow-through.',
+        icon: 'spark',
+        title: 'Communication & Presentation',
+        text: 'Develop confidence, effective communication and presentation skills.',
       },
       {
         id: 'is-3',
-        icon: 'spark',
-        title: 'Public speaking',
-        text: 'Stage presence and meeting confidence—so members can present with calm authority.',
+        icon: 'clarity',
+        title: 'Goal Setting & Business Planning',
+        text: 'Turn individual aspirations into clear goals and practical action plans.',
       },
       {
         id: 'is-4',
-        icon: 'education',
-        title: 'Personal development',
-        text: 'Mindset, discipline, and continuous learning that compound into long-term progress.',
+        icon: 'handshake',
+        title: 'Customer Relationship Development',
+        text: 'Build trust, strengthen relationships and improve customer engagement.',
+      },
+      {
+        id: 'is-5',
+        icon: 'network',
+        title: 'Team Building & Business Multiplication',
+        text: 'Develop collaboration, structured working practices and team capabilities.',
+      },
+      {
+        id: 'is-6',
+        icon: 'leadership',
+        title: 'Leadership & Personal Development',
+        text: 'Build ownership, discipline, confidence and the ability to guide others.',
       },
     ],
-    primaryCta: { label: 'Read our story', to: '/about' },
+    closing: 'Learn. Develop. Lead. Multiply.',
+    primaryCta: { label: 'Explore learning', to: '/learning-development' },
   },
 
   whatWeDo: {
