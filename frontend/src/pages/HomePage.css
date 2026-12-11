@@ -996,10 +996,96 @@
   }
 }
 
-.updates-grid {
+.home-journal__layout,
+.home-journal__side {
   display: grid;
-  gap: 1.1rem;
-  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.home-journal__card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  background: #fff;
+  border: 1px solid rgba(11, 29, 58, 0.08);
+  border-radius: 1.15rem;
+  box-shadow: 0 16px 36px rgba(11, 29, 58, 0.06);
+}
+
+.home-journal__card:hover {
+  border-color: rgba(212, 175, 55, 0.75);
+}
+
+.home-journal__card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.home-journal__card--feature img {
+  aspect-ratio: 16 / 9;
+}
+
+.home-journal__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.05rem 1.15rem 1.15rem;
+}
+
+.home-journal__meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: 0;
+  color: var(--color-gold-deep);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.home-journal__card h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--color-navy);
+  font-size: 1.45rem;
+}
+
+.home-journal__card--feature h3 {
+  font-size: clamp(1.85rem, 2.5vw, 2.4rem);
+}
+
+.home-journal__body > p {
+  margin: 0;
+  color: var(--color-ink-muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.home-journal__card--compact .home-journal__body > p:not(.home-journal__meta) {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.home-journal__more {
+  margin-top: auto;
+  padding-top: 0.45rem;
+  color: var(--color-navy);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
 }
 
 .program-grid {
@@ -1555,8 +1641,30 @@
     grid-template-columns: repeat(3, 1fr);
   }
 
-  .updates-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .home-journal__layout {
+    grid-template-columns: minmax(0, 1.25fr) minmax(16rem, 0.85fr);
+    align-items: stretch;
+  }
+
+  .home-journal__card--compact {
+    flex-direction: row;
+  }
+
+  .home-journal__card--compact img {
+    width: 42%;
+    height: 100%;
+    min-height: 10.5rem;
+    aspect-ratio: auto;
+  }
+
+  .home-journal__card--compact h3 {
+    font-size: 1.35rem;
+  }
+
+  .home-journal__card--compact .home-journal__meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.2rem;
   }
 
   .gallery-grid {

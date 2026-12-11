@@ -440,65 +440,6 @@ export const homeContent = {
     ],
   },
 
-  /**
-   * Latest updates — local array for now.
-   * PLACEHOLDER: replace with real announcements when ready.
-   */
-  latestUpdates: {
-    title: 'Latest Updates',
-    intro: 'Notes from the team while Events & Media and Resources continue to expand.',
-    items: [
-      {
-        id: 'update-1',
-        date: '2026-03-01',
-        title: 'Website sections expanding',
-        summary:
-          'Home now includes learning pathways and community highlights. More media and downloads will follow.',
-        tag: 'Announcement',
-      },
-      {
-        id: 'update-2',
-        date: '2026-02-15',
-        title: 'Training calendar — details coming soon',
-        summary:
-          'Upcoming workshop dates and venues will be published once schedules are finalised.',
-        tag: 'Training',
-      },
-      {
-        id: 'update-3',
-        date: '2026-02-01',
-        title: 'Community guidelines draft',
-        summary:
-          'We are preparing clear community guidelines so new members know how we learn and support one another.',
-        tag: 'Community',
-      },
-      {
-        id: 'update-4',
-        date: '2026-01-20',
-        title: 'Mumbai orientation announced',
-        summary:
-          'A welcome session for new members is being planned in Andheri West, Mumbai.',
-        tag: 'Events',
-      },
-      {
-        id: 'update-5',
-        date: '2026-01-10',
-        title: 'Leadership pathway refresh',
-        summary:
-          'Updated learning notes for team mentors are being prepared for the next coaching cycle.',
-        tag: 'Learning',
-      },
-      {
-        id: 'update-6',
-        date: '2025-12-18',
-        title: 'Year-end community note',
-        summary:
-          'Thank you to members across cities for consistent practice, support, and shared progress.',
-        tag: 'Community',
-      },
-    ],
-  },
-
   closingCta: {
     title: 'Ready to take the next step?',
     text: 'Ask about learning pathways, team introductions, or upcoming sessions. We will point you to the most helpful next conversation.',

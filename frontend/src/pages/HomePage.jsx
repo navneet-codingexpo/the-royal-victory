@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import Button from '../components/Button';
-import Card from '../components/Card';
 import EventsPreview from '../components/EventsPreview';
 import Icon from '../components/Icon';
 import SectionHeading from '../components/SectionHeading';
@@ -8,19 +8,34 @@ import SocialFeeds from '../components/SocialFeeds';
 import Seo from '../components/Seo';
 import StatCounter from '../components/StatCounter';
 import { brand } from '../content/brand';
+import { blogCategories, blogPosts } from '../content/blogs';
 import { homeContent } from '../content/home';
 import './HomePage.css';
 
-function formatDate(iso) {
-  try {
-    return new Intl.DateTimeFormat('en-IN', {
-      day: 'numeric',
-      month: 'short',
-      year: 'numeric',
-    }).format(new Date(iso));
-  } catch {
-    return iso;
-  }
+const journalPosts = blogPosts.slice(0, 3);
+
+function categoryLabel(id) {
+  return blogCategories.find((category) => category.id === id)?.label ?? 'Story';
+}
+
+function JournalCard({ post, featured = false }) {
+  return (
+    <Link
+      className={`home-journal__card${featured ? ' home-journal__card--feature' : ' home-journal__card--compact'}`}
+      to={`/blogs/${post.slug}`}
+    >
+      <img src={post.image} alt={post.imageAlt} />
+      <div className="home-journal__body">
+        <p className="home-journal__meta">
+          <span>{categoryLabel(post.category)}</span>
+          <time>{post.date}</time>
+        </p>
+        <h3>{post.title}</h3>
+        <p>{post.excerpt}</p>
+        <span className="home-journal__more">Read the story</span>
+      </div>
+    </Link>
+  );
 }
 
 export default function HomePage() {
@@ -33,7 +48,6 @@ export default function HomePage() {
     highlights,
     gallery,
     featuredEvents,
-    latestUpdates,
   } = homeContent;
 
   const slides = hero.slides ?? [];
@@ -405,24 +419,26 @@ export default function HomePage() {
 
       <SocialFeeds facebookUrl={brand.social.facebook} />
 
-      <section className="section section--tint" aria-labelledby="updates-heading">
+      <section className="section section--tint home-journal" aria-labelledby="updates-heading">
         <div className="container">
-          <SectionHeading
-            id="updates-heading"
-            title={latestUpdates.title}
-            intro={latestUpdates.intro}
-          />
-          <div className="updates-grid">
-            {latestUpdates.items.map((item) => (
-              <Card
-                key={item.id}
-                title={item.title}
-                tag={item.tag}
-                meta={formatDate(item.date)}
-              >
-                <p>{item.summary}</p>
-              </Card>
-            ))}
+          <div className="section-head-row">
+            <SectionHeading
+              id="updates-heading"
+              eyebrow="Blogs"
+              title="Latest stories"
+              intro="Leadership, training, and gathering notes from the team."
+            />
+            <Button to="/blogs" variant="secondary" className="section-head-row__cta">
+              All blogs
+            </Button>
+          </div>
+          <div className="home-journal__layout">
+            <JournalCard post={journalPosts[0]} featured />
+            <div className="home-journal__side">
+              {journalPosts.slice(1).map((post) => (
+                <JournalCard key={post.slug} post={post} />
+              ))}
+            </div>
           </div>
         </div>
       </section>
