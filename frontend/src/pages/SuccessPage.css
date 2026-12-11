@@ -1,0 +1,223 @@
+.success-belief {
+  padding-block: 2.6rem 1.2rem;
+}
+
+.success-belief__grid {
+  display: grid;
+  gap: 1.1rem;
+  align-items: center;
+}
+
+.success-belief__brand {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 3vw, 2.55rem);
+  font-weight: 600;
+  line-height: 1.12;
+  color: var(--color-navy);
+}
+
+.success-belief__brand strong {
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.success-belief__copy p {
+  margin: 0;
+  color: var(--color-ink);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.success-belief__copy p + p {
+  margin-top: 0.75rem;
+}
+
+.success-belief__points {
+  display: grid;
+  gap: 0.75rem;
+  margin: 1.6rem auto 0;
+  padding: 1rem 0 0;
+  list-style: none;
+  border-top: 1px solid rgba(11, 29, 58, 0.1);
+}
+
+.success-belief__points li {
+  margin: 0;
+  color: var(--color-gold-deep);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.45;
+  text-transform: uppercase;
+}
+
+.month-champions {
+  padding-block: 1.35rem 2.2rem;
+}
+
+.month-champions__title {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.85rem;
+  margin-bottom: 1.85rem;
+  text-align: center;
+}
+
+.month-champions__title img {
+  width: 4.4rem;
+  height: 4.4rem;
+  margin-top: 0.15rem;
+  object-fit: contain;
+  flex: none;
+  transform: rotate(14deg);
+  transform-origin: center center;
+}
+
+.month-champions__heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.month-champions h2 {
+  margin: 0;
+  padding-bottom: 0.55rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 3vw, 2.35rem);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  line-height: 1.15;
+  text-transform: uppercase;
+  color: var(--color-navy);
+  border-bottom: 2px solid var(--color-gold);
+}
+
+.month-champions__heading:has(p) h2 {
+  font-size: clamp(1.2rem, 2.15vw, 1.65rem);
+  letter-spacing: 0.1em;
+}
+
+.month-champions__heading p {
+  max-width: 52rem;
+  margin: 0.85rem 0 0;
+  color: var(--color-gold-deep);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.45;
+  text-transform: uppercase;
+}
+
+.month-champions__heading p + p {
+  margin-top: 0.2rem;
+}
+
+.month-champions__grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 1rem;
+}
+
+.month-champions__grid li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.month-champions__photo {
+  width: min(100%, 8.5rem);
+  aspect-ratio: 1;
+  margin-bottom: 0.85rem;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #fff;
+  border: 3px solid #c9a84a;
+  box-shadow:
+    0 0 0 3px #fffdf8,
+    0 0 0 5px #d4b45f;
+}
+
+.month-champions__photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+}
+
+.month-champions__grid h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--color-navy);
+}
+
+.month-champions__grid p {
+  margin: 0.35rem 0 0;
+  color: var(--color-gold-deep);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+@media (max-width: 799px) {
+  .month-champions__grid li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: min(100%, 11rem);
+  }
+}
+
+@media (max-width: 640px) {
+  .month-champions__title {
+    gap: 0.45rem;
+  }
+
+  .month-champions__title img {
+    width: 3.4rem;
+    height: 3.4rem;
+  }
+
+  .month-champions h2 {
+    font-size: 1.28rem;
+    letter-spacing: 0.05em;
+  }
+
+  .month-champions__heading:has(p) h2 {
+    font-size: 1.12rem;
+    letter-spacing: 0.04em;
+  }
+
+  .month-champions__heading p {
+    letter-spacing: 0.04em;
+  }
+}
+
+@media (min-width: 800px) {
+  .success-belief__grid {
+    grid-template-columns: minmax(16rem, 0.85fr) minmax(0, 1.15fr);
+    column-gap: 2.25rem;
+  }
+
+  .success-belief__points {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+}
+
+@media (min-width: 900px) {
+  .month-champions__grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+}

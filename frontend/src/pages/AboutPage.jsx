@@ -32,26 +32,6 @@ export default function AboutPage() {
             <p className="page-hero__eyebrow">{pageIntro.eyebrow}</p>
             <h1 id="about-heading">{pageIntro.title}</h1>
             <p className="page-hero__text">{pageIntro.text}</p>
-            <div className="about-hero__actions">
-              <Button to="/contact" size="lg">
-                Contact Us
-              </Button>
-              <Button to="/events-media" variant="secondary" size="lg" className="btn--on-dark">
-                View Events
-              </Button>
-            </div>
-          </div>
-
-          <div className="about-hero__media" aria-hidden="true">
-            <figure className="about-hero__shot about-hero__shot--main">
-              <img src="/gallery/01.jpg" alt="" width="960" height="640" />
-            </figure>
-            <figure className="about-hero__shot about-hero__shot--top">
-              <img src="/hero-event-1.png" alt="" width="640" height="420" />
-            </figure>
-            <figure className="about-hero__shot about-hero__shot--bottom">
-              <img src="/gallery/03.jpg" alt="" width="640" height="420" />
-            </figure>
           </div>
         </div>
       </section>

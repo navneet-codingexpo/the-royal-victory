@@ -27,7 +27,7 @@ function formatWeekday(iso) {
   }
 }
 
-export default function EventsPreview({ content }) {
+export default function EventsPreview({ content, preview = true }) {
   const { title, intro, cta, registerTo, items } = content;
   const [range, setRange] = useState('upcoming'); // upcoming | past
   const [dateFilter, setDateFilter] = useState({
@@ -60,12 +60,11 @@ export default function EventsPreview({ content }) {
           : a.when.getTime() - b.when.getTime(),
       );
 
-    // Homepage preview keeps a clean 3×2 grid unless a date filter is set.
-    if (!hasDateFilter) {
+    if (preview && !hasDateFilter) {
       return list.slice(0, 6);
     }
     return list;
-  }, [items, range, dateFilter, hasDateFilter, today]);
+  }, [items, range, dateFilter, hasDateFilter, preview, today]);
 
   const emptyCopy =
     range === 'past'
@@ -77,9 +76,11 @@ export default function EventsPreview({ content }) {
       <div className="container">
         <div className="gatherings__head">
           <SectionHeading id="events-preview-heading" title={title} intro={intro} />
-          <Button to={cta.to} variant="secondary" className="gatherings__all-btn">
-            {cta.label}
-          </Button>
+          {preview && (
+            <Button to={cta.to} variant="secondary" className="gatherings__all-btn">
+              {cta.label}
+            </Button>
+          )}
         </div>
 
         <div className="gatherings__toolbar" role="group" aria-label="Event filters">
@@ -139,27 +140,29 @@ export default function EventsPreview({ content }) {
                     <span className="gathering-card__venue-label">Venue</span>
                     <span>{item.place}</span>
                   </p>
-                  <div className="gathering-card__actions">
-                    {range === 'upcoming' ? (
-                      <Button
-                        to={registerTo}
-                        variant="secondary"
-                        size="sm"
-                        className="gathering-card__register"
-                      >
-                        Register
-                      </Button>
-                    ) : (
-                      <Button
-                        to={cta.to}
-                        variant="secondary"
-                        size="sm"
-                        className="gathering-card__register"
-                      >
-                        View recap
-                      </Button>
-                    )}
-                  </div>
+                  {(range === 'upcoming' || preview) && (
+                    <div className="gathering-card__actions">
+                      {range === 'upcoming' ? (
+                        <Button
+                          to={`${registerTo}?event=${encodeURIComponent(item.id)}`}
+                          variant="secondary"
+                          size="sm"
+                          className="gathering-card__register"
+                        >
+                          Register
+                        </Button>
+                      ) : (
+                        <Button
+                          to={cta.to}
+                          variant="secondary"
+                          size="sm"
+                          className="gathering-card__register"
+                        >
+                          View recap
+                        </Button>
+                      )}
+                    </div>
+                  )}
                 </div>
               </article>
             ))}

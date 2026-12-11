@@ -59,6 +59,17 @@
   opacity: 0.95;
 }
 
+@media (max-width: 899px) {
+  .products-submenu__column {
+    display: contents;
+  }
+
+  .products-submenu__column li {
+    list-style: none;
+    min-width: 0;
+  }
+}
+
 @media (min-width: 900px) {
   .products-submenu__panel {
     padding: 1.6rem 1.75rem 1.75rem;

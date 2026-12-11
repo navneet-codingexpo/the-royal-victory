@@ -4,6 +4,7 @@ import Card from '../components/Card';
 import EventsPreview from '../components/EventsPreview';
 import Icon from '../components/Icon';
 import SectionHeading from '../components/SectionHeading';
+import SocialFeeds from '../components/SocialFeeds';
 import Seo from '../components/Seo';
 import StatCounter from '../components/StatCounter';
 import { brand } from '../content/brand';
@@ -150,32 +151,6 @@ export default function HomePage() {
             </button>
           </div>
         ) : null}
-
-        <div className="hero__float" aria-label="Quick contact">
-          <a
-            className="hero__float-btn hero__float-btn--whatsapp"
-            href={`https://wa.me/${brand.contact.phone.replace(/\D/g, '')}`}
-            target="_blank"
-            rel="noreferrer"
-            aria-label="Chat on WhatsApp"
-          >
-            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
-              <path
-                fill="currentColor"
-                d="M12.04 2C6.58 2 2.15 6.4 2.15 11.83c0 1.96.52 3.8 1.44 5.4L2 22l4.92-1.55a10 10 0 0 0 5.12 1.4h.01c5.46 0 9.89-4.4 9.89-9.83C21.94 6.4 17.5 2 12.04 2Zm5.75 14.05c-.24.67-1.4 1.23-1.93 1.31-.5.07-1.13.1-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.26-4.78-4.2-4.93-4.4-.14-.2-1.18-1.57-1.18-3 0-1.42.74-2.12 1-2.41.26-.29.57-.36.76-.36h.55c.18 0 .42-.07.65.5.24.58.81 2 .88 2.14.07.14.12.31.02.5-.1.2-.14.31-.28.48-.14.16-.3.37-.42.5-.14.14-.28.29-.12.56.16.28.7 1.15 1.5 1.86 1.03.92 1.9 1.2 2.17 1.34.27.14.43.12.59-.07.16-.2.67-.78.85-1.05.18-.27.36-.22.6-.13.24.09 1.54.73 1.8.86.27.13.44.2.51.31.07.11.07.64-.17 1.31Z"
-              />
-            </svg>
-          </a>
-          <a
-            className="hero__float-btn hero__float-btn--call"
-            href={`tel:${brand.contact.phone}`}
-            aria-label={`Call ${brand.contact.phone}`}
-          >
-            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2">
-              <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.5-1.1a2 2 0 0 1 2.1-.4c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2Z" />
-            </svg>
-          </a>
-        </div>
       </section>
 
       <section className="stats-band" aria-labelledby="stats-heading">
@@ -332,28 +307,73 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section section--tint" aria-labelledby="highlights-heading">
-        <div className="container">
-          <SectionHeading
-            id="highlights-heading"
-            title={highlights.title}
-            intro={highlights.intro}
-          />
-          <div className="highlight-grid">
-            {highlights.items.map((item, index) => (
-              <article key={item.id} className="highlight">
-                <div className="highlight__top">
-                  <span className="highlight__icon" aria-hidden="true">
-                    <Icon name={item.icon} />
-                  </span>
-                  <span className="highlight__index" aria-hidden="true">
-                    {String(index + 1).padStart(2, '0')}
-                  </span>
-                </div>
-                <h3 className="highlight__title">{item.title}</h3>
-                <p>{item.description}</p>
-              </article>
+      <section className="why-trv" aria-labelledby="highlights-heading">
+        <div className="container why-trv__intro">
+          <div className="why-trv__copy">
+            <div>
+              <p className="why-trv__eyebrow">{highlights.eyebrow}</p>
+              <h2 id="highlights-heading">{highlights.title}</h2>
+            </div>
+            <div className="why-trv__aside">
+              <p className="why-trv__kicker">{highlights.kicker}</p>
+              {highlights.paragraphs.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
+          </div>
+          <ul className="why-trv__promises">
+            {highlights.promises.map((promise, index) => (
+              <li key={promise}>
+                <span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                {promise}
+              </li>
             ))}
+          </ul>
+        </div>
+
+        <div className="container why-trv__difference">
+          <h3>{highlights.differenceTitle}</h3>
+          <ol className="why-trv__grid">
+            {highlights.items.map((item, index) => (
+              <li key={item.id}>
+                <span className="why-trv__num" aria-hidden="true">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <h4>{item.title}</h4>
+                <p className="why-trv__line">{item.line}</p>
+                <p>{item.description}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        <div className="why-trv__philosophy">
+          <div className="container why-trv__philosophy-grid">
+            <div>
+              <p className="why-trv__eyebrow">{highlights.philosophy.eyebrow}</p>
+              <p className="why-trv__statement">{highlights.philosophy.statement}</p>
+              {highlights.philosophy.paragraphs.map((paragraph) => (
+                <p key={paragraph} className="why-trv__philosophy-copy">
+                  {paragraph}
+                </p>
+              ))}
+            </div>
+            <div className="why-trv__philosophy-aside">
+              <p className="why-trv__invite">{highlights.philosophy.invitation}</p>
+              <p className="why-trv__invite why-trv__invite--soft">
+                {highlights.philosophy.invitationLine}
+              </p>
+              <p className="why-trv__close">{highlights.philosophy.close}</p>
+              <div className="why-trv__actions">
+                <Button to={highlights.philosophy.actions[0].to}>
+                  {highlights.philosophy.actions[0].label}
+                </Button>
+                <Button to={highlights.philosophy.actions[1].to} variant="ghost">
+                  {highlights.philosophy.actions[1].label}
+                </Button>
+              </div>
+              <p className="why-trv__mantra">{highlights.philosophy.mantra}</p>
+            </div>
           </div>
         </div>
       </section>
@@ -382,6 +402,8 @@ export default function HomePage() {
       </section>
 
       <EventsPreview content={featuredEvents} />
+
+      <SocialFeeds facebookUrl={brand.social.facebook} />
 
       <section className="section section--tint" aria-labelledby="updates-heading">
         <div className="container">

@@ -13,7 +13,7 @@ export const homeContent = {
     headlineLines: ['Dream beyond limits.', 'Rise with purpose.'],
     positioning: 'New Age Direct Selling Business Multiplication System',
     support: 'Empowering People • Developing Leaders • Growing Together',
-    primaryCta: { label: 'Join Our Team', to: '/learning-development' },
+    primaryCta: { label: 'Join Our Team', to: '/join-our-team' },
     secondaryCta: { label: 'Contact Us', to: '/contact' },
     slides: [
       {
@@ -192,38 +192,109 @@ export const homeContent = {
   },
 
   highlights: {
-    title: 'Why Teams Choose Us',
-    intro: 'A focused approach that keeps learning practical and people-centred.',
+    eyebrow: 'Why team choose us',
+    title: 'Why team choose Team Royal Victory Dream Riders?',
+    kicker:
+      'More than an association. A culture of excellence. A journey of leadership.',
+    promises: [
+      'A business platform to explore.',
+      'A strategic team to learn with.',
+      'A community to grow with.',
+    ],
+    paragraphs: [
+      'At TEAM ROYAL VICTORY – DREAM RIDERS, we believe that meaningful growth is built through knowledge, strategic direction, consistent action and the strength of people working together.',
+      'Associated with ASCLEPIUS WELLNESS PRIVATE LIMITED (AWPL), we bring together structured business guidance, individual mentorship, professional training and leadership development to create an environment where individuals can discover their potential and strengthen their capabilities.',
+    ],
+    differenceTitle: 'The Dream Riders Difference',
     items: [
       {
-        id: 'practical',
-        icon: 'spark',
-        title: 'Practical by design',
+        id: 'guidance',
+        title: 'Strategic Business Guidance',
+        line: 'Direction that creates clarity. Strategy that inspires action.',
         description:
-          'Sessions emphasise habits you can apply in conversations, meetings, and day-to-day team building.',
+          'Structured business orientation, practical planning and focused guidance to help individuals understand their business journey and pursue clearly defined objectives.',
+      },
+      {
+        id: 'learning',
+        title: 'Elite Learning & Development',
+        line: 'Knowledge that empowers. Learning that transforms.',
+        description:
+          'Professional training programmes, business learning sessions and practical workshops designed to strengthen product knowledge, business understanding and personal capabilities.',
+      },
+      {
+        id: 'mentorship',
+        title: 'Personalized Mentorship',
+        line: 'Individual potential. Personal guidance. Purposeful progress.',
+        description:
+          'Guidance aligned with individual goals, learning requirements and development priorities, supported by continuous mentorship and constructive feedback.',
+      },
+      {
+        id: 'vision',
+        title: 'Vision & Goal Architecture',
+        line: 'Think with vision. Plan with precision. Execute with purpose.',
+        description:
+          'A structured approach to goal setting, individual business planning, progress monitoring and disciplined execution.',
+      },
+      {
+        id: 'multiplication',
+        title: 'Business Multiplication Framework',
+        line: 'Build capabilities. Develop people. Strengthen systems.',
+        description:
+          'Practical learning around customer relationships, business development, knowledge sharing and repeatable working practices that support responsible team growth.',
       },
       {
         id: 'leadership',
-        icon: 'leadership',
-        title: 'Leadership readiness',
+        title: 'Leadership Acceleration',
+        line: 'From individual initiative to leadership influence.',
         description:
-          'Support for emerging leaders who want to guide others with structure, empathy, and consistency.',
+          'Develop communication, confidence, ownership, decision-making and mentoring capabilities while learning to guide, support and develop others.',
       },
       {
-        id: 'community',
-        icon: 'community',
-        title: 'Community first',
+        id: 'ecosystem',
+        title: 'Collaborative Team Ecosystem',
+        line: 'Stronger connections. Shared knowledge. Collective progress.',
         description:
-          'Growth is stronger when people learn together—so connection and culture sit at the centre of our work.',
+          'A supportive environment built on teamwork, mutual respect, collaboration and shared learning, where individual development contributes to team strength.',
       },
       {
-        id: 'clarity',
-        icon: 'clarity',
-        title: 'Clarity over hype',
+        id: 'recognition',
+        title: 'Recognition & Excellence',
+        line: 'Celebrating achievement. Honouring contribution. Inspiring leaders.',
         description:
-          'We communicate openly about process and expectations. Results depend on effort, coaching, and time.',
+          'Our Champions of Excellence recognition programme celebrates business performance, leadership, training, consistency, team building and individual improvement.',
+      },
+      {
+        id: 'elevation',
+        title: 'Personal & Professional Elevation',
+        line: 'Expand your thinking. Strengthen your presence. Discover your potential.',
+        description:
+          'Develop confidence, communication, professional conduct, entrepreneurial thinking and valuable interpersonal skills for personal and professional development.',
+      },
+      {
+        id: 'growth',
+        title: 'Continuous Growth Culture',
+        line: 'A commitment to learning. A discipline of improvement.',
+        description:
+          'An environment that encourages accountability, integrity, consistency, knowledge sharing and continuous development at every stage of the journey.',
       },
     ],
+    philosophy: {
+      eyebrow: 'The Dream Riders Philosophy',
+      statement:
+        "We don't just focus on business activities. We focus on developing the people behind them.",
+      paragraphs: [
+        'We believe that stronger individuals build stronger teams, stronger teams nurture future leaders, and responsible leadership creates a culture of collective progress.',
+        'Our ambition is to develop a community of confident individuals, capable business partners and responsible leaders who grow through knowledge, integrity and teamwork.',
+      ],
+      invitation: 'Your ambition deserves a direction.',
+      invitationLine: 'Your potential deserves an environment to grow.',
+      close: 'Discover the opportunity. Experience the development. Build your journey.',
+      actions: [
+        { label: 'Join our team', to: '/join-our-team' },
+        { label: 'Connect with our leadership team', to: '/about#leadership-heading' },
+      ],
+      mantra: 'Empowering people. Developing leaders. Building a legacy of collective growth.',
+    },
   },
 
   gallery: {
@@ -276,7 +347,7 @@ export const homeContent = {
     intro:
       'Browse upcoming and past programmes. Filter by date, then open Events & Media for the full calendar.',
     cta: { label: 'View all events', to: '/events-media' },
-    registerTo: '/contact',
+    registerTo: '/register',
     /**
      * Sample events with ISO dates for filtering — replace with approved schedule.
      * Status is derived from today's date (upcoming = today or later).

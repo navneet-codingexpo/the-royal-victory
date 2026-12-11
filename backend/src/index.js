@@ -5,6 +5,9 @@ import helmet from 'helmet';
 import rateLimit from 'express-rate-limit';
 import { createDatabase } from './db/database.js';
 import { createContactRouter } from './routes/contact.js';
+import { createJoinRouter } from './routes/join.js';
+import { createSeminarRouter } from './routes/seminar.js';
+import { createSocialRouter } from './routes/social.js';
 
 const PORT = Number(process.env.PORT) || 4000;
 const CLIENT_ORIGIN = process.env.CLIENT_ORIGIN || 'http://localhost:5173';
@@ -42,6 +45,9 @@ const contactLimiter = rateLimit({
 });
 
 app.use('/api/contact', contactLimiter, createContactRouter(db));
+app.use('/api/join', contactLimiter, createJoinRouter(db));
+app.use('/api/seminar', contactLimiter, createSeminarRouter(db));
+app.use('/api/social', createSocialRouter());
 
 app.use((err, _req, res, _next) => {
   console.error(err);

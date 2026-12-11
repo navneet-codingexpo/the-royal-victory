@@ -3,12 +3,7 @@ import { NavLink, useLocation } from 'react-router-dom';
 import Logo from './Logo';
 import SocialLinks from './SocialLinks';
 import { brand } from '../content/brand';
-import {
-  contactNav,
-  mainNav,
-  moreNav,
-  primaryNav,
-} from '../content/navigation';
+import { joinNav, mainNav, primaryNav } from '../content/navigation';
 import { productsContent } from '../content/products';
 import './Header.css';
 
@@ -38,24 +33,18 @@ function ProductCategoryLabel({ item }) {
 
 export default function Header() {
   const [open, setOpen] = useState(false);
-  const [moreOpen, setMoreOpen] = useState(false);
   const [productsOpen, setProductsOpen] = useState(false);
   const location = useLocation();
   const menuId = useId();
-  const moreId = useId();
   const productsMenuId = useId();
   const toggleRef = useRef(null);
   const panelRef = useRef(null);
-  const moreRef = useRef(null);
-  const moreButtonRef = useRef(null);
   const productsRef = useRef(null);
   const productsCloseTimer = useRef(null);
 
   const phoneHref = brand.contact.phone
     ? `tel:${brand.contact.phone.replace(/[^\d+]/g, '')}`
     : '';
-
-  const moreIsActive = moreNav.some((item) => item.path === location.pathname);
 
   const clearProductsClose = () => {
     if (productsCloseTimer.current) {
@@ -66,7 +55,6 @@ export default function Header() {
 
   const openProductsMenu = () => {
     clearProductsClose();
-    setMoreOpen(false);
     setProductsOpen(true);
   };
 
@@ -79,7 +67,6 @@ export default function Header() {
 
   useEffect(() => {
     setOpen(false);
-    setMoreOpen(false);
     setProductsOpen(false);
   }, [location.pathname]);
 
@@ -91,24 +78,17 @@ export default function Header() {
   );
 
   useEffect(() => {
-    if (!moreOpen && !productsOpen) return undefined;
+    if (!productsOpen) return undefined;
 
     const onPointerDown = (event) => {
-      if (moreOpen && !moreRef.current?.contains(event.target)) {
-        setMoreOpen(false);
-      }
       if (productsOpen && !productsRef.current?.contains(event.target)) {
         setProductsOpen(false);
       }
     };
 
     const onKeyDown = (event) => {
-      if (event.key === 'Escape') {
-        if (productsOpen) setProductsOpen(false);
-        if (moreOpen) {
-          setMoreOpen(false);
-          moreButtonRef.current?.focus();
-        }
+      if (event.key === 'Escape' && productsOpen) {
+        setProductsOpen(false);
       }
     };
 
@@ -118,7 +98,7 @@ export default function Header() {
       document.removeEventListener('mousedown', onPointerDown);
       document.removeEventListener('keydown', onKeyDown);
     };
-  }, [moreOpen, productsOpen]);
+  }, [productsOpen]);
 
   useEffect(() => {
     if (!open) return undefined;
@@ -160,8 +140,16 @@ export default function Header() {
     };
   }, [open]);
 
+  function scrollMenuToTop(event) {
+    const link = event.target.closest('a[href]');
+    if (!link) return;
+    const nextUrl = new URL(link.href, window.location.href);
+    if (nextUrl.origin !== window.location.origin || nextUrl.hash) return;
+    window.scrollTo(0, 0);
+  }
+
   return (
-    <header className="site-header">
+    <header className="site-header" onClick={scrollMenuToTop}>
       <div className="site-header__top">
         <div className="container site-header__top-inner">
           <SocialLinks className="site-header__social" />
@@ -177,7 +165,7 @@ export default function Header() {
                 className="site-header__meta-link"
                 href={`mailto:${brand.contact.email}`}
               >
-                <span aria-hidden="true">✉</span>
+                <span className="site-header__mail-icon" aria-hidden="true">✉</span>
                 {brand.contact.email}
               </a>
             )}
@@ -210,7 +198,6 @@ export default function Header() {
                         aria-controls={productsMenuId}
                         aria-haspopup="true"
                         onClick={() => {
-                          setMoreOpen(false);
                           setProductsOpen((value) => !value);
                         }}
                         onFocus={openProductsMenu}
@@ -267,47 +254,10 @@ export default function Header() {
                 );
               })}
 
-              <li className="site-header__more" ref={moreRef}>
-                <button
-                  ref={moreButtonRef}
-                  type="button"
-                  className={`site-header__link site-header__more-btn${
-                    moreOpen || moreIsActive ? ' is-active' : ''
-                  }`}
-                  aria-expanded={moreOpen}
-                  aria-controls={moreId}
-                  aria-haspopup="true"
-                  onClick={() => {
-                    setProductsOpen(false);
-                    setMoreOpen((value) => !value);
-                  }}
-                >
-                  More
-                  <span className="site-header__chevron" aria-hidden="true" />
-                </button>
-                <ul
-                  id={moreId}
-                  className={`site-header__dropdown${moreOpen ? ' is-open' : ''}`}
-                  hidden={!moreOpen}
-                >
-                  {moreNav.map((item) => (
-                    <li key={item.path}>
-                      <NavLink
-                        to={item.path}
-                        className={({ isActive }) =>
-                          `site-header__dropdown-link${isActive ? ' is-active' : ''}`
-                        }
-                      >
-                        {item.label}
-                      </NavLink>
-                    </li>
-                  ))}
-                </ul>
-              </li>
             </ul>
 
-            <NavLink to={contactNav.path} className="site-header__cta">
-              {contactNav.label}
+            <NavLink to={joinNav.path} className="site-header__cta">
+              {joinNav.label}
             </NavLink>
           </nav>
 
@@ -404,6 +354,14 @@ export default function Header() {
               ),
             )}
           </ul>
+          <NavLink
+            to={joinNav.path}
+            className={({ isActive }) =>
+              `site-header__mobile-cta${isActive ? ' is-active' : ''}`
+            }
+          >
+            {joinNav.label}
+          </NavLink>
         </nav>
 
         <div className="site-header__panel-meta">

@@ -44,25 +44,30 @@ export default function Footer() {
         </div>
 
         <div className="site-footer__explore">
-          <h2 className="site-footer__heading">Explore</h2>
           <div className="site-footer__explore-grid">
-            <ul className="site-footer__list">
-              {exploreLeft.map((item) => (
-                <li key={item.path}>
-                  <Link to={item.path}>{item.label}</Link>
+            <div>
+              <h2 className="site-footer__heading">Explore</h2>
+              <ul className="site-footer__list">
+                {exploreLeft.map((item) => (
+                  <li key={item.path}>
+                    <Link to={item.path}>{item.label}</Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h2 className="site-footer__heading">Others</h2>
+              <ul className="site-footer__list">
+                {exploreRight.map((item) => (
+                  <li key={item.path}>
+                    <Link to={item.path}>{item.label}</Link>
+                  </li>
+                ))}
+                <li>
+                  <Link to="/login">Login</Link>
                 </li>
-              ))}
-            </ul>
-            <ul className="site-footer__list">
-              {exploreRight.map((item) => (
-                <li key={item.path}>
-                  <Link to={item.path}>{item.label}</Link>
-                </li>
-              ))}
-              <li>
-                <Link to="/login">Login</Link>
-              </li>
-            </ul>
+              </ul>
+            </div>
           </div>
         </div>
 
@@ -108,6 +113,16 @@ export default function Footer() {
         <div className="container site-footer__bottom-inner">
           <p>
             © {year} {brand.name}. All rights reserved.
+          </p>
+          <p className="site-footer__credit">
+            Design & Developed By{' '}
+            <a
+              href="https://codingexpo.org/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Coding Expo
+            </a>
           </p>
           <p className="site-footer__pillars">
             Education · Training · Community

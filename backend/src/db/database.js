@@ -32,6 +32,51 @@ export function createDatabase(databasePath) {
 
     CREATE INDEX IF NOT EXISTS idx_contact_created_at
       ON contact_submissions (created_at);
+
+    CREATE TABLE IF NOT EXISTS join_registrations (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      full_name TEXT NOT NULL,
+      mobile TEXT NOT NULL,
+      email TEXT NOT NULL,
+      city TEXT NOT NULL,
+      state TEXT NOT NULL,
+      education TEXT NOT NULL,
+      occupation TEXT NOT NULL,
+      experience TEXT NOT NULL,
+      company_name TEXT,
+      awpl_awareness TEXT NOT NULL,
+      interest TEXT NOT NULL,
+      consent INTEGER NOT NULL,
+      fingerprint TEXT NOT NULL,
+      created_at TEXT NOT NULL DEFAULT (datetime('now'))
+    );
+
+    CREATE INDEX IF NOT EXISTS idx_join_fingerprint
+      ON join_registrations (fingerprint);
+
+    CREATE INDEX IF NOT EXISTS idx_join_created_at
+      ON join_registrations (created_at);
+
+    CREATE TABLE IF NOT EXISTS seminar_registrations (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      event_id TEXT,
+      event_title TEXT,
+      full_name TEXT NOT NULL,
+      mobile TEXT NOT NULL,
+      email TEXT NOT NULL,
+      city TEXT NOT NULL,
+      state TEXT NOT NULL,
+      occupation TEXT NOT NULL,
+      experience TEXT NOT NULL,
+      focus_area TEXT NOT NULL,
+      expectation TEXT NOT NULL,
+      consent INTEGER NOT NULL,
+      fingerprint TEXT NOT NULL,
+      created_at TEXT NOT NULL DEFAULT (datetime('now'))
+    );
+
+    CREATE INDEX IF NOT EXISTS idx_seminar_fingerprint
+      ON seminar_registrations (fingerprint);
   `);
 
   return db;

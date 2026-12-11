@@ -8,8 +8,11 @@ import ProductsPage from './pages/ProductsPage';
 import LearningPage from './pages/LearningPage';
 import SuccessPage from './pages/SuccessPage';
 import EventsPage from './pages/EventsPage';
-import ResourcesPage from './pages/ResourcesPage';
+import BlogsPage from './pages/BlogsPage';
+import BlogPostPage from './pages/BlogPostPage';
 import ContactPage from './pages/ContactPage';
+import JoinPage from './pages/JoinPage';
+import SeminarPage from './pages/SeminarPage';
 import LoginPage from './pages/LoginPage';
 import DashboardPage from './pages/DashboardPage';
 
@@ -25,8 +28,12 @@ export default function App() {
           <Route path="learning-development" element={<LearningPage />} />
           <Route path="success-recognition" element={<SuccessPage />} />
           <Route path="events-media" element={<EventsPage />} />
-          <Route path="resources" element={<ResourcesPage />} />
+          <Route path="blogs" element={<BlogsPage />} />
+          <Route path="blogs/:slug" element={<BlogPostPage />} />
+          <Route path="resources" element={<Navigate to="/blogs" replace />} />
           <Route path="contact" element={<ContactPage />} />
+          <Route path="join-our-team" element={<JoinPage />} />
+          <Route path="register" element={<SeminarPage />} />
           <Route path="login" element={<LoginPage />} />
         </Route>
 
