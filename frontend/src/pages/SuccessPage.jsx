@@ -1,10 +1,23 @@
 import PageHero from '../components/PageHero';
 import Seo from '../components/Seo';
 import { successContent } from '../content/success';
+import { usePublishedAchievers } from '../hooks/usePublishedAchievers';
 import './SuccessPage.css';
 
 export default function SuccessPage() {
   const { pageIntro, belief, phrases, championGroups } = successContent;
+  const { people: publishedPeople } = usePublishedAchievers();
+  const groups = championGroups.map((group) => ({
+    ...group,
+    people: (publishedPeople || [])
+      .filter((person) => person.categoryId === group.id)
+      .map((person) => ({
+        id: person.id,
+        name: person.name,
+        designation: person.designation,
+        image: person.image,
+      })),
+  }));
 
   return (
     <>
@@ -36,9 +49,10 @@ export default function SuccessPage() {
         </ul>
       </section>
 
-      {championGroups.map((group) => (
+      {groups.map((group) => (
         <section
           key={group.id}
+          id={group.id}
           className="section month-champions"
           aria-labelledby={`${group.id}-champions-heading`}
         >
@@ -52,17 +66,21 @@ export default function SuccessPage() {
                 ))}
               </div>
             </div>
-            <ul className="month-champions__grid">
-              {group.people.map((person) => (
-                <li key={person.id}>
-                  <div className="month-champions__photo">
-                    <img src={person.image} alt="" />
-                  </div>
-                  <h3>{person.name}</h3>
-                  <p>{person.designation}</p>
-                </li>
-              ))}
-            </ul>
+            {group.people.length ? (
+              <ul className="month-champions__grid">
+                {group.people.map((person) => (
+                  <li key={person.id}>
+                    <div className="month-champions__photo">
+                      <img src={person.image} alt="" />
+                    </div>
+                    <h3>{person.name}</h3>
+                    <p>{person.designation}</p>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="month-champions__empty">Published achievers will appear here.</p>
+            )}
           </div>
         </section>
       ))}

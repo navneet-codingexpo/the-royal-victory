@@ -12,7 +12,7 @@ export const learningContent = {
     image: '/gallery/05.jpg',
     imageAlt: 'Team members together in an office learning session',
   },
-  modulesTitle: 'Our 12 Professional Training Modules',
+  modulesTitle: 'Our 12 Professional Training',
   modules: [
     {
       id: 'foundation',
@@ -38,7 +38,7 @@ export const learningContent = {
     {
       id: 'dum',
       icon: 'growth',
-      title: '10 Ka Dum Training',
+      title: 'Dus Ka Dum Training',
       line: 'Master the basics. Strengthen daily business actions.',
       text: 'Strengthening fundamental business skills, confidence, discipline, communication and essential daily business activities.',
     },

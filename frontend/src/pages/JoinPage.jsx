@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import Button from '../components/Button';
 import Seo from '../components/Seo';
 import { joinContent } from '../content/join';
+import { TEN_DIGIT_MOBILE, tenDigitMobile } from '../utils/mobile';
 import '../components/PageHero.css';
 import './ContactPage.css';
 import './SeminarPage.css';
@@ -50,11 +51,7 @@ export default function JoinPage() {
   function handleChange(event) {
     const { name, type, value, checked } = event.target;
     const nextValue =
-      name === 'mobile'
-        ? value.replace(/\D/g, '').slice(0, 10)
-        : type === 'checkbox'
-          ? checked
-          : value;
+      name === 'mobile' ? tenDigitMobile(value) : type === 'checkbox' ? checked : value;
     setForm((prev) => ({ ...prev, [name]: nextValue }));
     if (errors[name]) {
       setErrors((prev) => {
@@ -69,7 +66,7 @@ export default function JoinPage() {
     const next = {};
     if (current === 0) {
       if (form.fullName.trim().length < 2) next.fullName = 'Please enter your full name.';
-      if (!/^\d{10}$/.test(form.mobile.replace(/\D/g, '').slice(0, 10))) {
+      if (!TEN_DIGIT_MOBILE.test(tenDigitMobile(form.mobile))) {
         next.mobile = 'Please enter a 10-digit mobile number.';
       }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
@@ -131,7 +128,7 @@ export default function JoinPage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           fullName: form.fullName.trim(),
-          mobile: form.mobile.replace(/\D/g, '').slice(0, 10),
+          mobile: tenDigitMobile(form.mobile),
           email: form.email.trim(),
           city: form.city.trim(),
           state: form.state.trim(),
@@ -212,9 +209,8 @@ export default function JoinPage() {
                       type="tel"
                       inputMode="numeric"
                       autoComplete="tel"
-                      maxLength={10}
                       pattern="[0-9]{10}"
-                      value={form.mobile.replace(/\D/g, '').slice(0, 10)}
+                      value={tenDigitMobile(form.mobile)}
                       onChange={handleChange}
                     />
                     {errors.mobile && <p className="field-error">{errors.mobile}</p>}

@@ -2,25 +2,26 @@ import { useMemo } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import PageHero from '../components/PageHero';
 import Seo from '../components/Seo';
-import { blogCategories, blogPosts } from '../content/blogs';
+import { useBlogFeed } from '../hooks/useBlogFeed';
 import './BlogsPage.css';
 
 export default function BlogsPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const activeCategory = searchParams.get('category') || 'all';
+  const { posts, categories, ready } = useBlogFeed();
 
   const groups = useMemo(() => {
-    const selected = blogCategories.filter(
+    const selected = categories.filter(
       (category) => activeCategory === 'all' || category.id === activeCategory,
     );
 
     return selected
       .map((category) => ({
         ...category,
-        posts: blogPosts.filter((post) => post.category === category.id),
+        posts: posts.filter((post) => post.category === category.id),
       }))
       .filter((category) => category.posts.length > 0);
-  }, [activeCategory]);
+  }, [activeCategory, categories, posts]);
 
   function selectCategory(categoryId) {
     if (categoryId === 'all') {
@@ -57,7 +58,7 @@ export default function BlogsPage() {
             >
               All
             </button>
-            {blogCategories.map((category) => (
+            {categories.map((category) => (
               <button
                 key={category.id}
                 type="button"
@@ -65,15 +66,20 @@ export default function BlogsPage() {
                 aria-pressed={activeCategory === category.id}
                 onClick={() => selectCategory(category.id)}
               >
-                {category.label}
+                {category.name}
               </button>
             ))}
           </div>
 
+          {!ready ? <p className="blogs__empty">Loading stories…</p> : null}
+          {ready && groups.length === 0 ? (
+            <p className="blogs__empty">Published stories will appear here.</p>
+          ) : null}
+
           {groups.map((group) => (
             <div key={group.id} className="blog-group">
               <div className="blog-group__head">
-                <h3>{group.label}</h3>
+                <h3>{group.name}</h3>
                 <p>
                   {group.posts.length} {group.posts.length === 1 ? 'story' : 'stories'}
                 </p>
@@ -85,7 +91,7 @@ export default function BlogsPage() {
                       <img src={post.image} alt={post.imageAlt} />
                       <div className="blog-card__body">
                         <p className="blog-card__meta">
-                          <span>{group.label}</span>
+                          <span>{group.name}</span>
                           <time>{post.date}</time>
                         </p>
                         <h4>{post.title}</h4>

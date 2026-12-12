@@ -1,8 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import SectionHeading from './SectionHeading';
 
-const INSTAGRAM_URL = 'https://www.instagram.com/nanotech_water/';
-const YOUTUBE_URL = 'https://www.youtube.com/@scienceexperiments3d';
+const INSTAGRAM_URL = 'https://www.instagram.com/teamroyalvictory';
+const YOUTUBE_URL = 'https://www.youtube.com/@TeamRoyalVictoryDreamRiders';
 
 function formatDate(iso) {
   if (!iso) return '';
@@ -47,6 +47,43 @@ function YouTubeMark() {
         d="M22 12.2s0-3.1-.4-4.4a2.8 2.8 0 0 0-2-2C18 5.4 12 5.4 12 5.4s-6 0-7.6.4a2.8 2.8 0 0 0-2 2C2 9.1 2 12.2 2 12.2s0 3.1.4 4.4a2.8 2.8 0 0 0 2 2c1.6.4 7.6.4 7.6.4s6 0 7.6-.4a2.8 2.8 0 0 0 2-2c.4-1.3.4-4.4.4-4.4zM10 15.5v-6.6l5.2 3.3z"
       />
     </svg>
+  );
+}
+
+function FacebookFeed({ url }) {
+  const frameRef = useRef(null);
+  const [width, setWidth] = useState(0);
+
+  useEffect(() => {
+    const node = frameRef.current;
+    if (!node) return undefined;
+
+    const measure = () => {
+      const next = Math.max(180, Math.min(500, Math.floor(node.clientWidth)));
+      setWidth((current) => (current === next ? current : next));
+    };
+
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div className="social-panel__facebook" ref={frameRef}>
+      {width > 0 ? (
+        <iframe
+          key={width}
+          title="Team Royal Victory Dream Riders Facebook feed"
+          src={`https://www.facebook.com/plugins/page.php?locale=en_US&href=${encodeURIComponent(url)}&tabs=timeline&width=${width}&height=680&small_header=true&adapt_container_width=true&hide_cover=false&show_facepile=false`}
+          width={width}
+          height="680"
+          loading="lazy"
+          allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+          allowFullScreen
+        />
+      ) : null}
+    </div>
   );
 }
 
@@ -96,17 +133,7 @@ export default function SocialFeeds({ facebookUrl }) {
                   Open
                 </a>
               </header>
-              <div className="social-panel__facebook">
-                <iframe
-                  title="Team Royal Victory Dream Riders Facebook feed"
-                  src={`https://www.facebook.com/plugins/page.php?locale=en_US&href=${encodeURIComponent(facebookUrl)}&tabs=timeline&width=500&height=680&small_header=true&adapt_container_width=true&hide_cover=false&show_facepile=false`}
-                  width="500"
-                  height="680"
-                  loading="lazy"
-                  allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-                  allowFullScreen
-                />
-              </div>
+              <FacebookFeed url={facebookUrl} />
             </article>
           )}
 
@@ -120,7 +147,7 @@ export default function SocialFeeds({ facebookUrl }) {
                   <p className="social-panel__meta">
                     {instagram?.name && instagram.name !== 'Instagram'
                       ? instagram.name
-                      : '@nanotech_water'}
+                      : '@teamroyalvictory'}
                   </p>
                 </div>
                 <a
@@ -155,7 +182,7 @@ export default function SocialFeeds({ facebookUrl }) {
                     <InstagramMark />
                   </span>
                   <span>
-                    <strong>@nanotech_water</strong>
+                    <strong>@teamroyalvictory</strong>
                     <em>Open the profile for the latest posts.</em>
                   </span>
                 </a>
@@ -169,7 +196,7 @@ export default function SocialFeeds({ facebookUrl }) {
                 </span>
                 <div>
                   <p className="social-panel__name">YouTube</p>
-                  <p className="social-panel__meta">{youtube?.name || '@scienceexperiments3d'}</p>
+                  <p className="social-panel__meta">{youtube?.name || '@TeamRoyalVictoryDreamRiders'}</p>
                 </div>
                 <a
                   className="social-panel__open"

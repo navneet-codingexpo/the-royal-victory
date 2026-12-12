@@ -8,6 +8,9 @@ node_modules/
 backend/.env
 frontend/.env.local
 
+# Uploaded blog images
+backend/uploads/
+
 # SQLite data
 backend/data/*.db
 backend/data/*.db-*

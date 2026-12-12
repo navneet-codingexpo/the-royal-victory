@@ -1,3 +1,8 @@
+.blogs__empty {
+  margin: 0;
+  color: var(--color-ink-muted);
+}
+
 .blog-filters {
   display: flex;
   flex-wrap: wrap;

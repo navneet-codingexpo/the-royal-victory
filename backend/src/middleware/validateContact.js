@@ -22,8 +22,7 @@ export const contactSchema = z.object({
   phone: z
     .string()
     .trim()
-    .max(30, 'Phone must be 30 characters or fewer.')
-    .regex(/^[\d\s+().-]*$/, 'Phone contains invalid characters.')
+    .regex(/^$|^\d{10}$/, 'Please enter a 10-digit mobile number.')
     .optional()
     .or(z.literal('')),
   enquiryType: z.enum(enquiryTypes, {

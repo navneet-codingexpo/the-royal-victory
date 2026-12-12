@@ -31,8 +31,8 @@ export const brand = {
 
   social: {
     facebook: 'https://www.facebook.com/profile.php?id=61596670977099',
-    instagram: '',
-    youtube: '',
+    instagram: 'https://www.instagram.com/teamroyalvictory',
+    youtube: 'https://www.youtube.com/@TeamRoyalVictoryDreamRiders',
     x: '',
     linkedin: '',
   },

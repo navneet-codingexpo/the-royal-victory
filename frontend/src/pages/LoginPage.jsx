@@ -3,24 +3,28 @@ import { Link, Navigate, useNavigate } from 'react-router-dom';
 import Button from '../components/Button';
 import Logo from '../components/Logo';
 import Seo from '../components/Seo';
-import { DEMO_CREDENTIALS, isAuthenticated, login } from '../utils/auth';
+import { DEMO_CREDENTIALS, isAuthenticated, login, rememberedPassword } from '../utils/auth';
 import './LoginPage.css';
 
 export default function LoginPage() {
   const navigate = useNavigate();
   const [memberId, setMemberId] = useState(DEMO_CREDENTIALS.memberId);
-  const [password, setPassword] = useState(DEMO_CREDENTIALS.password);
+  const [password, setPassword] = useState(rememberedPassword);
   const [showPassword, setShowPassword] = useState(false);
   const [remember, setRemember] = useState(true);
   const [error, setError] = useState('');
+  const [submitting, setSubmitting] = useState(false);
 
   if (isAuthenticated()) {
     return <Navigate to="/dashboard" replace />;
   }
 
-  const onSubmit = (event) => {
+  const onSubmit = async (event) => {
     event.preventDefault();
-    const result = login(memberId, password, remember);
+    if (submitting) return;
+    setSubmitting(true);
+    const result = await login(memberId, password, remember);
+    setSubmitting(false);
     if (!result.ok) {
       setError(result.message);
       return;
@@ -33,7 +37,7 @@ export default function LoginPage() {
     <>
       <Seo
         title="Login"
-        description="Sign in to Team Royal Victory Dream Riders with your member ID and password."
+        description="Sign in to Team Royal Victory Dream Riders with your email and password."
       />
 
       <section className="login-page" aria-labelledby="login-heading">
@@ -57,7 +61,7 @@ export default function LoginPage() {
               <p className="login-page__eyebrow">Member access</p>
               <h1 id="login-heading">Sign in</h1>
               <p className="login-page__lead">
-                ID and password are prefilled for quick access. You can change
+                Email and password are prefilled for quick access. You can change
                 them anytime.
               </p>
             </div>
@@ -69,19 +73,19 @@ export default function LoginPage() {
               onSubmit={onSubmit}
             >
               <div className="form-field">
-                <label htmlFor="login-id">Member ID</label>
+                <label htmlFor="login-id">Email ID</label>
                 <input
                   id="login-id"
-                  name="username"
-                  type="text"
-                  inputMode="text"
-                  autoComplete="username"
+                  name="email"
+                  type="email"
+                  inputMode="email"
+                  autoComplete="email"
                   autoCapitalize="none"
                   autoCorrect="off"
                   spellCheck={false}
                   value={memberId}
                   onChange={(event) => setMemberId(event.target.value)}
-                  placeholder="Enter your ID"
+                  placeholder="Enter your email"
                   required
                 />
               </div>
@@ -126,8 +130,8 @@ export default function LoginPage() {
               ) : null}
 
               <div className="login-form__actions">
-                <Button type="submit" size="lg" className="login-form__submit">
-                  Sign in
+                <Button type="submit" size="lg" className="login-form__submit" disabled={submitting}>
+                  {submitting ? 'Signing in…' : 'Sign in'}
                 </Button>
                 <Link to="/" className="login-form__back">
                   Back to home

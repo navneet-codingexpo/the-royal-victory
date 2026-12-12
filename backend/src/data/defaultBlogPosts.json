@@ -1,0 +1,102 @@
+{
+  "categories": [
+    {
+      "id": "leadership",
+      "name": "Leadership"
+    },
+    {
+      "id": "training",
+      "name": "Training"
+    },
+    {
+      "id": "events",
+      "name": "Events"
+    },
+    {
+      "id": "wellness",
+      "name": "Wellness"
+    }
+  ],
+  "posts": [
+    {
+      "slug": "leaders-who-can-teach-the-next-room",
+      "title": "Leaders who can teach the next room",
+      "categoryId": "leadership",
+      "excerpt": "A title on a stage is not the same as a leader the team can learn from. The work is to make the next person ready.",
+      "image": "/hero-slides/slide-team.jpg",
+      "imageAlt": "A large formal gathering of Team Royal Victory members standing together in a hall.",
+      "publishedAt": "2026-11-18T12:00:00.000Z",
+      "body": "<p>Team Royal Victory is built around a simple idea: leadership is a skill people can practise, not a label reserved for a few. The rooms that stay strong are the ones where someone is always being prepared to lead the next conversation.</p><p>That preparation is quiet. It looks like a leader who explains the plan in plain language, stays for the questions, and lets a newer member take a small part of the meeting. Confidence grows when the work is shared before it is perfect.</p><p>Across India, Dream Riders teams meet people at very different starting points. Some are new to direct selling. Some have years of field experience. A useful leader does not talk past either group. They set a clear next step and stay close enough to see it through.</p><p>The standard we keep returning to is simple. Learn the work. Teach the work. Leave the team stronger than you found it. That is how a gathering becomes a pipeline of leaders, not a single night on stage.</p>"
+    },
+    {
+      "slug": "the-habit-behind-a-steady-team",
+      "title": "The habit behind a steady team",
+      "categoryId": "leadership",
+      "excerpt": "Big events create energy. Weekly habits keep a team moving after the lights go down.",
+      "image": "/gallery/04.jpg",
+      "imageAlt": "Members seated in a hotel hall during a Team Royal Victory session.",
+      "publishedAt": "2026-11-02T12:00:00.000Z",
+      "body": "<p>Every team has a night that feels unforgettable. The harder part is the week after. A steady team is not held together by applause. It is held together by a habit people can repeat without waiting for the next big hall.</p><p>For Dream Riders, that habit is a short rhythm: learn something useful, practise it with the team, and review what actually happened. A call, a home meeting, or a training circle is enough when it happens on purpose.</p><p>Leaders who protect this rhythm do three things well. They start on time. They keep the topic narrow. They end with one action each person can name. The meeting stays respectful of people’s time, and the work continues after everyone goes home.</p><p>If a team only moves when a seminar is announced, the calendar is doing the leading. A habit gives the team a way to lead itself.</p>"
+    },
+    {
+      "slug": "what-a-training-day-should-leave-behind",
+      "title": "What a training day should leave behind",
+      "categoryId": "training",
+      "excerpt": "A full room is a good start. The real result is a person who can explain the lesson the next morning.",
+      "image": "/gallery/01.jpg",
+      "imageAlt": "A training hall where participants hold certificates after a Team Royal Victory session.",
+      "publishedAt": "2026-10-24T12:00:00.000Z",
+      "body": "<p>A training day at Team Royal Victory is meant to do more than fill a hall. People should leave with language they can use, a skill they have tried, and a reason to practise it with their own team.</p><p>That is why the room matters. When participants sit with the material, ask questions, and try the explanation out loud, the session stops being a speech. It becomes practice. Certificates mark the day. The follow-up marks the learning.</p><p>Our training path moves from foundation to leadership on purpose. Early modules build understanding. Later modules ask people to apply what they know and then help someone else do the same. Skipping the middle makes the ending fragile.</p><p>If you are planning a session, judge it by one question: can a participant teach one clear idea tomorrow? If the answer is yes, the day did its job.</p>"
+    },
+    {
+      "slug": "twelve-modules-one-path",
+      "title": "Twelve modules, one path",
+      "categoryId": "training",
+      "excerpt": "The learning programme is a sequence, not a pile of topics. Each module should make the next one possible.",
+      "image": "/gallery/05.jpg",
+      "imageAlt": "A local wellness training group gathered around a table with a projector.",
+      "publishedAt": "2026-10-09T12:00:00.000Z",
+      "body": "<p>The Professional Training and Development programme is organised as twelve modules so a member can see the whole path. Foundation comes before application. Application comes before leadership. Leadership comes before multiplication.</p><p>A local training circle is often where this path becomes real. A projector, a small room, and a leader who has done the work can carry a module further than a slide deck alone. People learn the tone of the business by watching how it is taught.</p><p>Teams do not need to rush the sequence. A module that is understood is more useful than three modules that were only attended. Leaders can revisit a topic when the field shows a gap, then move forward again.</p><p>Learn with purpose. Develop with discipline. The modules are there so growth has a shape, and so a new member can tell where they are on the path.</p>"
+    },
+    {
+      "slug": "why-we-still-gather-across-india",
+      "title": "Why we still gather across India",
+      "categoryId": "events",
+      "excerpt": "A pan-India gathering is not decoration. It shows people the size of the community they are joining.",
+      "image": "/hero-slides/slide-gala.jpg",
+      "imageAlt": "A packed evening gathering with Team Royal Victory members in a large hall.",
+      "publishedAt": "2026-09-28T12:00:00.000Z",
+      "body": "<p>Direct selling can feel local until you stand in a hall full of people who started in different cities and learned the same work. That is the point of a Team Royal Victory gathering. It makes the community visible.</p><p>Events are where recognition, learning, and relationships share the same evening. A new member sees what consistent effort looks like. A long-time leader is reminded who the work is for. Both leave with names they did not have in the morning.</p><p>The scale of a gala is not the only measure. A city seminar, a health awareness programme, and a training meet each have a job. What they share is a room where people are expected to participate, not only watch.</p><p>We keep building these gatherings across India so the team is more than a message on a phone. You should be able to meet the people you are growing with.</p>"
+    },
+    {
+      "slug": "a-seminar-is-a-starting-line",
+      "title": "A seminar is a starting line",
+      "categoryId": "events",
+      "excerpt": "Registration gets someone into the room. What happens after the seminar decides whether the day mattered.",
+      "image": "/gallery/06.jpg",
+      "imageAlt": "Leaders on stage at a Team Royal Victory recognition programme.",
+      "publishedAt": "2026-09-14T12:00:00.000Z",
+      "body": "<p>When someone registers for a seminar, they are asking for a clear introduction. They want to know the work, the people, and what a serious next step looks like. The form is the doorway. The room is the beginning.</p><p>A good seminar respects that. It explains the opportunity without rushing the person, gives the training a shape, and points toward a leader they can actually reach. Recognition on stage is part of the story, not a substitute for the path.</p><p>The teams that convert a seminar into progress do a simple thing afterward. They follow up while the day is still fresh. They answer the question that was not asked on the microphone. They invite the person to the next training, not only the next celebration.</p><p>Treat every seminar as a starting line. The photograph is a memory. The follow-up is the work.</p>"
+    },
+    {
+      "slug": "health-awareness-that-stays-clear",
+      "title": "Health awareness that stays clear",
+      "categoryId": "wellness",
+      "excerpt": "A wellness conversation should be accurate, calm, and easy for a family to understand.",
+      "image": "/gallery/02.jpg",
+      "imageAlt": "Leaders on stage at an Asclepius health awareness programme.",
+      "publishedAt": "2025-09-14T12:00:00.000Z",
+      "body": "<p>Health awareness programmes give the team a public place to talk about wellness with care. The stage, the guests, and the community around them all deserve the same standard: say what is true, and say it in language a family can follow.</p><p>Asclepius Wellness products sit inside that conversation. Members are not asked to invent claims. They are asked to learn the product, understand who it is for, and explain it the way they would explain it to someone they respect.</p><p>A programme like Be A Star Sapphire works when the education matches the occasion. People remember the welcome. They should also remember one clear idea they can take home.</p><p>Clarity is a form of respect. It protects the person listening, and it protects the leader who will repeat the message in the next town.</p>"
+    },
+    {
+      "slug": "products-a-team-can-explain",
+      "title": "Products a team can explain",
+      "categoryId": "wellness",
+      "excerpt": "Product knowledge is part of leadership. If the team cannot explain it simply, the training is not finished.",
+      "image": "/gallery/03.jpg",
+      "imageAlt": "A health awareness programme welcome on stage with community leaders.",
+      "publishedAt": "2025-08-30T12:00:00.000Z",
+      "body": "<p>Wellness products only travel as far as the explanation that carries them. A catalogue is not enough. A Team Royal Victory member should be able to describe what a product is for, how a household might use it, and which questions belong with a qualified professional.</p><p>That skill is trained, not assumed. In learning sessions, product talk sits next to communication and business ethics. The aim is a confident explanation, not a script that collapses at the first question.</p><p>Leaders set the tone. When they refuse exaggeration, the team learns that trust is part of the product. When they practise the explanation in the room, newer members hear the standard before they meet a customer.</p><p>A product the team can explain is a product the team can stand behind. That is the wellness standard we want in every city the work reaches.</p>"
+    }
+  ]
+}

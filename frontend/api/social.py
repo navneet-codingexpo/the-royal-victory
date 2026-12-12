@@ -3,10 +3,10 @@ import re
 import time
 import urllib.request
 
-INSTAGRAM_URL = "https://www.instagram.com/nanotech_water/"
-INSTAGRAM_HANDLE = "nanotech_water"
-YOUTUBE_URL = "https://www.youtube.com/@scienceexperiments3d"
-YOUTUBE_CHANNEL_ID = "UCzT2OkJisiusMfwLA7IHobg"
+INSTAGRAM_URL = "https://www.instagram.com/teamroyalvictory"
+INSTAGRAM_HANDLE = "teamroyalvictory"
+YOUTUBE_URL = "https://www.youtube.com/@TeamRoyalVictoryDreamRiders"
+YOUTUBE_CHANNEL_ID = "UCN0D013Wx_KPftCbBQZAPIQ"
 CACHE_SECONDS = 15 * 60
 
 HEADERS = {

@@ -8,15 +8,12 @@ import SocialFeeds from '../components/SocialFeeds';
 import Seo from '../components/Seo';
 import StatCounter from '../components/StatCounter';
 import { brand } from '../content/brand';
-import { blogCategories, blogPosts } from '../content/blogs';
 import { homeContent } from '../content/home';
+import { useBlogFeed } from '../hooks/useBlogFeed';
+import { usePublishedEvents } from '../hooks/usePublishedEvents';
+import { usePublishedGallery } from '../hooks/usePublishedGallery';
+import { galleryGroups } from '../utils/galleryGroups';
 import './HomePage.css';
-
-const journalPosts = blogPosts.slice(0, 3);
-
-function categoryLabel(id) {
-  return blogCategories.find((category) => category.id === id)?.label ?? 'Story';
-}
 
 function JournalCard({ post, featured = false }) {
   return (
@@ -27,7 +24,7 @@ function JournalCard({ post, featured = false }) {
       <img src={post.image} alt={post.imageAlt} />
       <div className="home-journal__body">
         <p className="home-journal__meta">
-          <span>{categoryLabel(post.category)}</span>
+          <span>{post.categoryLabel}</span>
           <time>{post.date}</time>
         </p>
         <h3>{post.title}</h3>
@@ -50,6 +47,11 @@ export default function HomePage() {
     featuredEvents,
   } = homeContent;
 
+  const { items: publishedEvents } = usePublishedEvents();
+  const { items: publishedGallery } = usePublishedGallery();
+  const galleryItems = publishedGallery ?? gallery.items;
+  const { posts: journalPosts, ready: blogsReady } = useBlogFeed();
+  const latestStories = journalPosts.slice(0, 3);
   const slides = hero.slides ?? [];
   const [activeSlide, setActiveSlide] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -404,18 +406,26 @@ export default function HomePage() {
               {gallery.cta.label}
             </Button>
           </div>
-          <div className="gallery-grid">
-            {gallery.items.map((item) => (
-              <figure key={item.id} className="gallery-card">
-                <img src={item.src} alt={item.alt} width="800" height="600" loading="lazy" />
-                <figcaption>{item.caption}</figcaption>
-              </figure>
-            ))}
-          </div>
+          {galleryItems.length ? (
+            <div className="gallery-grid">
+              {galleryGroups(galleryItems).map((group) => (
+                <figure key={group.id} className="gallery-card">
+                  <div className="gallery-card__strip" tabIndex={0} aria-label={`${group.caption} photos`}>
+                    {group.photos.map((item) => (
+                      <img key={item.id} src={item.src} alt={item.alt} width="800" height="600" loading="lazy" />
+                    ))}
+                  </div>
+                  <figcaption>{group.caption}</figcaption>
+                </figure>
+              ))}
+            </div>
+          ) : (
+            <p className="gallery-empty">Published photos will appear here.</p>
+          )}
         </div>
       </section>
 
-      <EventsPreview content={featuredEvents} />
+      <EventsPreview content={{ ...featuredEvents, items: publishedEvents }} />
 
       <SocialFeeds facebookUrl={brand.social.facebook} />
 
@@ -432,14 +442,20 @@ export default function HomePage() {
               All blogs
             </Button>
           </div>
-          <div className="home-journal__layout">
-            <JournalCard post={journalPosts[0]} featured />
-            <div className="home-journal__side">
-              {journalPosts.slice(1).map((post) => (
-                <JournalCard key={post.slug} post={post} />
-              ))}
+          {blogsReady && latestStories.length === 0 ? (
+            <p className="home-journal__empty">Published stories will appear here.</p>
+          ) : (
+            <div className="home-journal__layout">
+              {latestStories[0] ? <JournalCard post={latestStories[0]} featured /> : null}
+              {latestStories.length > 1 ? (
+                <div className="home-journal__side">
+                  {latestStories.slice(1).map((post) => (
+                    <JournalCard key={post.slug} post={post} />
+                  ))}
+                </div>
+              ) : null}
             </div>
-          </div>
+          )}
         </div>
       </section>
 

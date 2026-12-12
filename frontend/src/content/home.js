@@ -192,8 +192,8 @@ export const homeContent = {
   },
 
   highlights: {
-    eyebrow: 'Why team choose us',
-    title: 'Why team choose Team Royal Victory Dream Riders?',
+    eyebrow: 'Why choose us',
+    title: 'Why choose Team Royal Victory Dream Riders?',
     kicker:
       'More than an association. A culture of excellence. A journey of leadership.',
     promises: [
@@ -302,44 +302,7 @@ export const homeContent = {
     intro:
       'Glimpses from learning sessions, leadership gatherings, and recognition evenings across the network.',
     cta: { label: 'View Events & Media', to: '/events-media' },
-    items: [
-      {
-        id: 'gal-1',
-        src: '/gallery/01.jpg',
-        alt: 'Health awareness programme in a packed banquet hall',
-        caption: 'Leadership conference',
-      },
-      {
-        id: 'gal-2',
-        src: '/gallery/02.jpg',
-        alt: 'Health awareness seminar with leaders on stage',
-        caption: 'Health Seminar',
-      },
-      {
-        id: 'gal-3',
-        src: '/gallery/03.jpg',
-        alt: 'Stage recognition ceremony with bouquet and honour',
-        caption: 'Recognition evening',
-      },
-      {
-        id: 'gal-4',
-        src: '/gallery/04.jpg',
-        alt: 'Fighter Success System health awareness seminar audience',
-        caption: 'Member seminar',
-      },
-      {
-        id: 'gal-5',
-        src: '/gallery/05.jpg',
-        alt: 'Team members together in an office learning session',
-        caption: 'Learning circle',
-      },
-      {
-        id: 'gal-6',
-        src: '/gallery/06.jpg',
-        alt: 'Large community gathering with certificates held high',
-        caption: 'Community gathering',
-      },
-    ],
+    items: [],
   },
 
   featuredEvents: {
@@ -348,96 +311,7 @@ export const homeContent = {
       'Browse upcoming and past programmes. Filter by date, then open Events & Media for the full calendar.',
     cta: { label: 'View all events', to: '/events-media' },
     registerTo: '/register',
-    /**
-     * Sample events with ISO dates for filtering — replace with approved schedule.
-     * Status is derived from today's date (upcoming = today or later).
-     */
-    items: [
-      {
-        id: 'fe-1',
-        date: '2026-04-12',
-        title: 'Leadership orientation session',
-        place: 'Andheri West, Mumbai',
-      },
-      {
-        id: 'fe-2',
-        date: '2026-04-26',
-        title: 'Product knowledge workshop',
-        place: 'Connaught Place, New Delhi',
-      },
-      {
-        id: 'fe-3',
-        date: '2026-05-10',
-        title: 'Community recognition evening',
-        place: 'Banjara Hills, Hyderabad',
-      },
-      {
-        id: 'fe-4',
-        date: '2026-05-24',
-        title: 'New member welcome meetup',
-        place: 'Koramangala, Bengaluru',
-      },
-      {
-        id: 'fe-5',
-        date: '2026-06-07',
-        title: 'Sales conversation practice lab',
-        place: 'SG Highway, Ahmedabad',
-      },
-      {
-        id: 'fe-6',
-        date: '2026-06-21',
-        title: 'Public speaking clinic',
-        place: 'Salt Lake, Kolkata',
-      },
-      {
-        id: 'fe-7',
-        date: '2026-10-18',
-        title: 'Pan-India leaders roundtable',
-        place: 'Bandra Kurla Complex, Mumbai',
-      },
-      {
-        id: 'fe-8',
-        date: '2026-11-22',
-        title: 'Year-end recognition gala',
-        place: 'India Habitat Centre, New Delhi',
-      },
-      {
-        id: 'fe-9',
-        date: '2026-12-20',
-        title: 'Winter leadership intensive',
-        place: 'Jubilee Hills, Hyderabad',
-      },
-      {
-        id: 'fe-10',
-        date: '2027-01-17',
-        title: 'New year orientation meetup',
-        place: 'Indiranagar, Bengaluru',
-      },
-      {
-        id: 'fe-11',
-        date: '2027-02-14',
-        title: 'Communication mastery workshop',
-        place: 'Satellite, Ahmedabad',
-      },
-      {
-        id: 'fe-12',
-        date: '2027-03-08',
-        title: 'Women in leadership gathering',
-        place: 'Park Street, Kolkata',
-      },
-      {
-        id: 'fe-13',
-        date: '2027-03-22',
-        title: 'Team culture & mentorship forum',
-        place: 'Civil Lines, Jaipur',
-      },
-      {
-        id: 'fe-14',
-        date: '2027-04-05',
-        title: 'Pan-India growth summit',
-        place: 'Anna Salai, Chennai',
-      },
-    ],
+    items: [],
   },
 
   closingCta: {

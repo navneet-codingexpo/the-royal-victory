@@ -2,8 +2,9 @@ import { useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import Button from '../components/Button';
 import Seo from '../components/Seo';
-import { homeContent } from '../content/home';
 import { seminarContent } from '../content/seminar';
+import { usePublishedEvents } from '../hooks/usePublishedEvents';
+import { TEN_DIGIT_MOBILE, tenDigitMobile } from '../utils/mobile';
 import '../components/PageHero.css';
 import './ContactPage.css';
 import './SeminarPage.css';
@@ -23,16 +24,27 @@ const initialForm = {
   consent: false,
 };
 
+function formatSeminarDate(iso) {
+  if (!iso) return '';
+  const date = new Date(`${iso}T12:00:00`);
+  if (Number.isNaN(date.getTime())) return iso;
+  return new Intl.DateTimeFormat('en-IN', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+  }).format(date);
+}
+
 function validateStep(step, values) {
   const errors = {};
 
   if (step === 0) {
     const name = values.fullName.trim();
-    const mobile = values.mobile.replace(/\s/g, '');
+    const mobile = tenDigitMobile(values.mobile);
     const email = values.email.trim();
     if (name.length < 2) errors.fullName = 'Please enter your full name.';
-    if (!/^(?:\+91[\s-]?)?[6-9]\d{9}$/.test(mobile)) {
-      errors.mobile = 'Please enter a valid 10-digit mobile number.';
+    if (!TEN_DIGIT_MOBILE.test(mobile)) {
+      errors.mobile = 'Please enter a 10-digit mobile number.';
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       errors.email = 'Please enter a valid email address.';
@@ -111,10 +123,12 @@ function ChoiceGroup({ legend, name, options, value, onChange, error, disabled }
 export default function SeminarPage() {
   const [params] = useSearchParams();
   const eventId = params.get('event') || '';
+  const { items: publishedEvents, ready: eventsReady } = usePublishedEvents();
   const event = useMemo(
-    () => homeContent.featuredEvents.items.find((item) => item.id === eventId),
-    [eventId],
+    () => publishedEvents.find((item) => item.id === eventId),
+    [publishedEvents, eventId],
   );
+  const eventClosed = Boolean(eventId) && eventsReady && !event;
 
   const [step, setStep] = useState(0);
   const [form, setForm] = useState(initialForm);
@@ -123,10 +137,13 @@ export default function SeminarPage() {
   const [serverMessage, setServerMessage] = useState('');
 
   const steps = seminarContent.steps;
+  const locked = status === 'submitting' || status === 'success';
 
   function handleChange(event) {
     const { name, type, value, checked } = event.target;
-    setForm((prev) => ({ ...prev, [name]: type === 'checkbox' ? checked : value }));
+    const nextValue =
+      name === 'mobile' ? tenDigitMobile(value) : type === 'checkbox' ? checked : value;
+    setForm((prev) => ({ ...prev, [name]: nextValue }));
     if (errors[name]) {
       setErrors((prev) => {
         const next = { ...prev };
@@ -158,6 +175,11 @@ export default function SeminarPage() {
 
   async function handleSubmit(event) {
     event.preventDefault();
+    if (eventClosed) {
+      setStatus('error');
+      setServerMessage('This seminar is not open for registration.');
+      return;
+    }
     if (locked) return;
 
     const nextErrors = validateStep(2, form);
@@ -176,10 +198,9 @@ export default function SeminarPage() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          eventId: event?.id || '',
-          eventTitle: event?.title || '',
+          eventId,
           fullName: form.fullName.trim(),
-          mobile: form.mobile.replace(/\s/g, ''),
+          mobile: tenDigitMobile(form.mobile),
           email: form.email.trim(),
           city: form.city.trim(),
           state: form.state.trim(),
@@ -234,7 +255,15 @@ export default function SeminarPage() {
             <p className="seminar-register__event">
               <span>Registering for</span>
               <strong>{event.title}</strong>
-              <span>{event.place}</span>
+              <span>
+                {formatSeminarDate(event.date)}
+                {event.place ? ` · ${event.place}` : ''}
+              </span>
+            </p>
+          )}
+          {eventClosed && (
+            <p className="seminar-register__event" role="status">
+              This seminar is not open for registration.
             </p>
           )}
 
@@ -295,8 +324,9 @@ export default function SeminarPage() {
                       name="mobile"
                       type="tel"
                       autoComplete="tel"
-                      inputMode="tel"
-                      value={form.mobile}
+                      inputMode="numeric"
+                      pattern="[0-9]{10}"
+                      value={tenDigitMobile(form.mobile)}
                       onChange={handleChange}
                       aria-invalid={Boolean(errors.mobile)}
                       aria-describedby={errors.mobile ? 'mobile-error' : undefined}
@@ -411,7 +441,7 @@ export default function SeminarPage() {
                     Continue
                   </Button>
                 ) : (
-                  <Button type="submit" disabled={status === 'submitting'}>
+                  <Button type="submit" disabled={status === 'submitting' || eventClosed}>
                     {status === 'submitting' ? 'Submitting…' : 'Submit registration'}
                   </Button>
                 )}

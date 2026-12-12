@@ -1,20 +1,185 @@
-import { useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
+import Logo from '../components/Logo';
 import Seo from '../components/Seo';
 import { dashboardContent } from '../content/dashboard';
-import { getSession, isAuthenticated, logout } from '../utils/auth';
+import AchieversAdmin from './AchieversAdmin';
+import BlogAdmin from './BlogAdmin';
+import GalleryAdmin from './GalleryAdmin';
+import SeminarAdmin from './SeminarAdmin';
+import WebsiteInquiry from './WebsiteInquiry';
+import { adminFetch, getSession, isAuthenticated, logout, rememberPassword } from '../utils/auth';
 import './DashboardPage.css';
+
+const SIDEBAR_KEY = 'trv_admin_sidebar_hidden';
 
 const NAV_ITEMS = [
   { id: 'dashboard', label: 'Dashboard' },
   { id: 'seminar', label: 'Seminar' },
   { id: 'gallery', label: 'Gallery' },
   { id: 'blogs', label: 'Blogs' },
+  { id: 'achievers', label: 'Achievers' },
+  { id: 'inquiry', label: 'Website Inquiry' },
+  { id: 'password', label: 'Change password' },
 ];
+
+function ChangePassword() {
+  const [form, setForm] = useState({
+    currentPassword: '',
+    newPassword: '',
+    confirmPassword: '',
+  });
+  const [status, setStatus] = useState('idle');
+  const [message, setMessage] = useState('');
+
+  function update(event) {
+    const { name, value } = event.target;
+    setForm((current) => ({ ...current, [name]: value }));
+  }
+
+  async function onSubmit(event) {
+    event.preventDefault();
+    if (status === 'saving') return;
+    if (form.newPassword.length < 8) {
+      setStatus('error');
+      setMessage('Use a new password of at least 8 characters.');
+      return;
+    }
+    if (form.newPassword !== form.confirmPassword) {
+      setStatus('error');
+      setMessage('New password and confirmation do not match.');
+      return;
+    }
+
+    setStatus('saving');
+    setMessage('');
+    try {
+      const response = await adminFetch('/api/admin/password', {
+        method: 'POST',
+        body: JSON.stringify({
+          currentPassword: form.currentPassword,
+          newPassword: form.newPassword,
+        }),
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || !data.ok) {
+        setStatus('error');
+        setMessage(data.message || 'Unable to update the password.');
+        return;
+      }
+      rememberPassword(form.newPassword);
+      setForm({ currentPassword: '', newPassword: '', confirmPassword: '' });
+      setStatus('saved');
+      setMessage('Password updated. Use it the next time you sign in.');
+    } catch {
+      setStatus('error');
+      setMessage('Unable to update the password.');
+    }
+  }
+
+  return (
+    <div className="password-admin">
+      <p>Enter the current password, then choose a new one.</p>
+      <form onSubmit={onSubmit}>
+        <label>
+          Current password
+          <input
+            name="currentPassword"
+            type="password"
+            autoComplete="current-password"
+            value={form.currentPassword}
+            onChange={update}
+            required
+          />
+        </label>
+        <label>
+          New password
+          <input
+            name="newPassword"
+            type="password"
+            autoComplete="new-password"
+            value={form.newPassword}
+            onChange={update}
+            required
+            minLength={8}
+          />
+        </label>
+        <label>
+          Confirm new password
+          <input
+            name="confirmPassword"
+            type="password"
+            autoComplete="new-password"
+            value={form.confirmPassword}
+            onChange={update}
+            required
+            minLength={8}
+          />
+        </label>
+        <button type="submit" disabled={status === 'saving'}>
+          {status === 'saving' ? 'Saving…' : 'Save password'}
+        </button>
+      </form>
+      {message ? (
+        <p className={`password-admin__note password-admin__note--${status === 'saved' ? 'ok' : 'error'}`}>
+          {message}
+        </p>
+      ) : null}
+    </div>
+  );
+}
 
 export default function DashboardPage() {
   const navigate = useNavigate();
-  const [activeNav, setActiveNav] = useState('dashboard');
+  const [activeNav, setActiveNav] = useState('seminar');
+  const [metrics, setMetrics] = useState(dashboardContent.metrics);
+  const [sidebarHidden, setSidebarHidden] = useState(() => {
+    try {
+      return localStorage.getItem(SIDEBAR_KEY) === '1';
+    } catch {
+      return false;
+    }
+  });
+
+  const toggleSidebar = () => {
+    setSidebarHidden((hidden) => {
+      const next = !hidden;
+      try {
+        localStorage.setItem(SIDEBAR_KEY, next ? '1' : '0');
+      } catch {
+        /* The panel still toggles for this visit. */
+      }
+      return next;
+    });
+  };
+
+  const loadSummary = useCallback(async () => {
+    if (!isAuthenticated()) return;
+    try {
+      const response = await adminFetch('/api/admin/seminar/summary');
+      const data = await response.json();
+      if (!response.ok || !data.ok) return;
+      const values = {
+        'webinar-registration': data.registrations,
+        'gallery-photos': data.galleryPhotos,
+        'blog-photos': data.blogPhotos,
+        enquiries: data.enquiries,
+      };
+      setMetrics((current) =>
+        current.map((metric) =>
+          Object.prototype.hasOwnProperty.call(values, metric.id)
+            ? { ...metric, value: Number(values[metric.id]) || 0 }
+            : metric,
+        ),
+      );
+    } catch {
+      /* Keep the last known count if the summary request fails. */
+    }
+  }, []);
+
+  useEffect(() => {
+    loadSummary();
+  }, [loadSummary]);
 
   if (!isAuthenticated()) {
     return <Navigate to="/login" replace />;
@@ -35,11 +200,15 @@ export default function DashboardPage() {
         description="Team Royal Victory admin dashboard — webinar registrations and activity overview."
       />
 
-      <div className="admin-panel">
-        <aside className="admin-panel__sidebar" aria-label="Admin navigation">
+      <div className={`admin-panel${sidebarHidden ? ' admin-panel--sidebar-hidden' : ''}`}>
+        <aside
+          className="admin-panel__sidebar"
+          id="admin-sidebar"
+          aria-label="Admin navigation"
+          hidden={sidebarHidden}
+        >
           <div className="admin-panel__brand">
-            <p className="admin-panel__brand-kicker">TRV Admin</p>
-            <p className="admin-panel__brand-name">Royal Victory</p>
+            <Logo />
           </div>
 
           <nav className="admin-panel__nav">
@@ -48,7 +217,10 @@ export default function DashboardPage() {
                 key={item.id}
                 type="button"
                 className={`admin-panel__nav-link${activeNav === item.id ? ' is-active' : ''}`}
-                onClick={() => setActiveNav(item.id)}
+                onClick={() => {
+                  setActiveNav(item.id);
+                  if (item.id === 'dashboard') loadSummary();
+                }}
               >
                 {item.label}
               </button>
@@ -57,6 +229,9 @@ export default function DashboardPage() {
 
           <div className="admin-panel__sidebar-foot">
             <p className="admin-panel__user">{session.memberId}</p>
+            <button type="button" className="admin-panel__hide-sidebar" onClick={toggleSidebar}>
+              Hide sidebar
+            </button>
             <button type="button" className="admin-panel__logout" onClick={onLogout}>
               Logout
             </button>
@@ -65,9 +240,20 @@ export default function DashboardPage() {
 
         <div className="admin-panel__main">
           <header className="admin-panel__topbar">
-            <div>
-              <p className="admin-panel__eyebrow">Admin</p>
-              <h1 id="dashboard-heading">{activeItem.label}</h1>
+            <div className="admin-panel__topbar-title">
+              <button
+                type="button"
+                className="admin-panel__sidebar-toggle"
+                aria-expanded={!sidebarHidden}
+                aria-controls="admin-sidebar"
+                onClick={toggleSidebar}
+              >
+                {sidebarHidden ? 'Show sidebar' : 'Hide sidebar'}
+              </button>
+              <div>
+                <p className="admin-panel__eyebrow">Admin</p>
+                <h1 id="dashboard-heading">{activeItem.label}</h1>
+              </div>
             </div>
             <Link to="/" className="admin-panel__site-link">
               View website
@@ -80,8 +266,13 @@ export default function DashboardPage() {
           >
             {activeNav === 'dashboard' ? (
               <div className="admin-panel__cards">
-                {dashboardContent.metrics.map((metric) => (
-                  <article key={metric.id} className="admin-card">
+                {metrics.map((metric) => (
+                  <button
+                    key={metric.id}
+                    type="button"
+                    className="admin-card"
+                    onClick={() => setActiveNav(metric.target)}
+                  >
                     <p className="admin-card__label">{metric.label}</p>
                     <p className="admin-card__value">
                       {metric.value.toLocaleString('en-IN')}
@@ -89,9 +280,21 @@ export default function DashboardPage() {
                     {metric.note ? (
                       <p className="admin-card__note">{metric.note}</p>
                     ) : null}
-                  </article>
+                  </button>
                 ))}
               </div>
+            ) : activeNav === 'seminar' ? (
+              <SeminarAdmin onChange={loadSummary} />
+            ) : activeNav === 'gallery' ? (
+              <GalleryAdmin />
+            ) : activeNav === 'blogs' ? (
+              <BlogAdmin />
+            ) : activeNav === 'achievers' ? (
+              <AchieversAdmin />
+            ) : activeNav === 'inquiry' ? (
+              <WebsiteInquiry />
+            ) : activeNav === 'password' ? (
+              <ChangePassword />
             ) : (
               <div className="admin-panel__placeholder">
                 <p className="admin-panel__placeholder-title">{activeItem.label}</p>

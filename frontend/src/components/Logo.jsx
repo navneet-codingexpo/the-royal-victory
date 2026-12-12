@@ -12,7 +12,7 @@ export default function Logo({
   to = '/',
 }) {
   // Same official wordmark for light and dark surfaces (footer uses a light plate).
-  const src = '/logo.png';
+  const src = '/logo.png?v=clear';
 
   const content = (
     <span className={`logo logo--${tone} logo--${variant}`}>
@@ -20,8 +20,8 @@ export default function Logo({
         className="logo-image"
         src={src}
         alt={brand.name}
-        width="320"
-        height="90"
+        width="1600"
+        height="533"
       />
     </span>
   );

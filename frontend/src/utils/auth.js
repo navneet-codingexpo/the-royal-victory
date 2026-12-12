@@ -1,9 +1,28 @@
 const AUTH_KEY = 'trv_member_session';
+const API_BASE = import.meta.env.DEV ? '' : import.meta.env.VITE_API_BASE_URL || '';
+
+const PASSWORD_KEY = 'trv_admin_password';
 
 export const DEMO_CREDENTIALS = {
-  memberId: 'TRV1001',
-  password: 'Victory@123',
+  memberId: 'teamroyalvictory@gmail.com',
+  password: 'DataCET@12',
 };
+
+export function rememberedPassword() {
+  try {
+    return localStorage.getItem(PASSWORD_KEY) || DEMO_CREDENTIALS.password;
+  } catch {
+    return DEMO_CREDENTIALS.password;
+  }
+}
+
+export function rememberPassword(password) {
+  try {
+    localStorage.setItem(PASSWORD_KEY, password);
+  } catch {
+    /* The new password is still saved on the server. */
+  }
+}
 
 export function getSession() {
   try {
@@ -15,25 +34,56 @@ export function getSession() {
 }
 
 export function isAuthenticated() {
-  return Boolean(getSession()?.memberId);
+  const session = getSession();
+  return Boolean(session?.memberId && session?.token);
 }
 
-export function login(memberId, password, remember = true) {
+export async function login(memberId, password, remember = true) {
   const id = String(memberId || '').trim();
   const pass = String(password || '');
 
   if (!id || !pass) {
-    return { ok: false, message: 'Enter member ID and password.' };
+    return { ok: false, message: 'Enter your email and password.' };
   }
 
-  const session = {
-    memberId: id,
-    remember: Boolean(remember),
-    loggedInAt: new Date().toISOString(),
-  };
+  try {
+    const response = await fetch(`${API_BASE}/api/admin/login`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ memberId: id, password: pass }),
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok || !data.token) {
+      return { ok: false, message: data.message || 'Email or password is incorrect.' };
+    }
 
-  sessionStorage.setItem(AUTH_KEY, JSON.stringify(session));
-  return { ok: true, session };
+    const session = {
+      memberId: data.memberId || id,
+      token: data.token,
+      remember: Boolean(remember),
+      loggedInAt: new Date().toISOString(),
+    };
+    sessionStorage.setItem(AUTH_KEY, JSON.stringify(session));
+    return { ok: true, session };
+  } catch {
+    return { ok: false, message: 'Unable to reach the server. Please try again.' };
+  }
+}
+
+export function adminFetch(path, options = {}) {
+  const session = getSession();
+  const isForm = typeof FormData !== 'undefined' && options.body instanceof FormData;
+  const headers = {
+    Authorization: `Bearer ${session?.token || ''}`,
+    ...(options.headers || {}),
+  };
+  if (!isForm && !headers['Content-Type'] && !headers['content-type']) {
+    headers['Content-Type'] = 'application/json';
+  }
+  return fetch(`${API_BASE}${path}`, {
+    ...options,
+    headers,
+  });
 }
 
 export function logout() {

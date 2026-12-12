@@ -67,9 +67,11 @@ export default function EventsPreview({ content, preview = true }) {
   }, [items, range, dateFilter, hasDateFilter, preview, today]);
 
   const emptyCopy =
-    range === 'past'
-      ? 'No past events match this filter.'
-      : 'No upcoming events match this filter.';
+    items.length === 0
+      ? 'Published seminars will appear here.'
+      : range === 'past'
+        ? 'No past events match this filter.'
+        : 'No upcoming events match this filter.';
 
   return (
     <section className="section gatherings" aria-labelledby="events-preview-heading">

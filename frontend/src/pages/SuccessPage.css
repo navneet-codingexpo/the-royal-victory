@@ -54,6 +54,7 @@
 
 .month-champions {
   padding-block: 1.35rem 2.2rem;
+  scroll-margin-top: 8.75rem;
 }
 
 .month-champions__title {
@@ -112,6 +113,11 @@
 
 .month-champions__heading p + p {
   margin-top: 0.2rem;
+}
+
+.month-champions__empty {
+  margin: 0;
+  color: #4a5870;
 }
 
 .month-champions__grid {

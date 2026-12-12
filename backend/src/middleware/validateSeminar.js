@@ -22,7 +22,7 @@ const focusAreas = [
   'leadership',
 ];
 
-const mobilePattern = /^(?:\+91[\s-]?)?[6-9]\d{9}$/;
+const mobilePattern = /^\d{10}$/;
 
 export const seminarSchema = z.object({
   eventId: z.string().trim().max(40).optional().or(z.literal('')),
@@ -35,7 +35,7 @@ export const seminarSchema = z.object({
   mobile: z
     .string()
     .trim()
-    .regex(mobilePattern, 'Please enter a valid 10-digit mobile number.'),
+    .regex(mobilePattern, 'Please enter a 10-digit mobile number.'),
   email: z
     .string()
     .trim()

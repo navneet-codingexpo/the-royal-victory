@@ -77,7 +77,38 @@ export function createDatabase(databasePath) {
 
     CREATE INDEX IF NOT EXISTS idx_seminar_fingerprint
       ON seminar_registrations (fingerprint);
+
+    CREATE TABLE IF NOT EXISTS seminar_events (
+      id TEXT PRIMARY KEY,
+      title TEXT NOT NULL,
+      event_date TEXT NOT NULL,
+      place TEXT NOT NULL,
+      status TEXT NOT NULL DEFAULT 'published',
+      created_at TEXT NOT NULL DEFAULT (datetime('now')),
+      updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+    );
   `);
 
+  const registrationColumns = db.prepare('PRAGMA table_info(seminar_registrations)').all();
+  if (!registrationColumns.some((column) => column.name === 'status')) {
+    db.exec(
+      "ALTER TABLE seminar_registrations ADD COLUMN status TEXT NOT NULL DEFAULT 'active'",
+    );
+  }
+
+  ensureColumn(db, 'contact_submissions', 'lead_status', "TEXT NOT NULL DEFAULT 'new'");
+  ensureColumn(db, 'contact_submissions', 'remark', "TEXT NOT NULL DEFAULT ''");
+  ensureColumn(db, 'join_registrations', 'lead_status', "TEXT NOT NULL DEFAULT 'new'");
+  ensureColumn(db, 'join_registrations', 'remark', "TEXT NOT NULL DEFAULT ''");
+
+  db.exec('DELETE FROM seminar_events; DELETE FROM seminar_registrations;');
+
   return db;
+}
+
+function ensureColumn(db, table, name, definition) {
+  const columns = db.prepare(`PRAGMA table_info(${table})`).all();
+  if (!columns.some((column) => column.name === name)) {
+    db.exec(`ALTER TABLE ${table} ADD COLUMN ${name} ${definition}`);
+  }
 }

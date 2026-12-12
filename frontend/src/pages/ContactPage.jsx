@@ -6,10 +6,11 @@ import Seo from '../components/Seo';
 import SocialLinks from '../components/SocialLinks';
 import { brand, hasContactDetails } from '../content/brand';
 import { contactContent } from '../content/contact';
+import { TEN_DIGIT_MOBILE, tenDigitMobile } from '../utils/mobile';
 import '../components/PageHero.css';
 import './ContactPage.css';
 
-const API_BASE = import.meta.env.VITE_API_BASE_URL || 'http://localhost:4000';
+const API_BASE = import.meta.env.DEV ? '' : import.meta.env.VITE_API_BASE_URL || '';
 
 const initialForm = {
   name: '',
@@ -36,8 +37,8 @@ function validateClient(values) {
     errors.email = 'Please enter a valid email address.';
   }
 
-  if (phone && !/^[\d\s+().-]*$/.test(phone)) {
-    errors.phone = 'Phone contains invalid characters.';
+  if (phone && !TEN_DIGIT_MOBILE.test(tenDigitMobile(phone))) {
+    errors.phone = 'Please enter a 10-digit mobile number.';
   }
 
   if (!contactContent.form.enquiryOptions.some((o) => o.value === values.enquiryType)) {
@@ -82,7 +83,8 @@ export default function ContactPage() {
 
   function handleChange(event) {
     const { name, value } = event.target;
-    setForm((prev) => ({ ...prev, [name]: value }));
+    const nextValue = name === 'phone' ? tenDigitMobile(value) : value;
+    setForm((prev) => ({ ...prev, [name]: nextValue }));
     if (errors[name]) {
       setErrors((prev) => {
         const next = { ...prev };
@@ -114,7 +116,7 @@ export default function ContactPage() {
         body: JSON.stringify({
           name: form.name.trim(),
           email: form.email.trim(),
-          phone: form.phone.trim(),
+          phone: tenDigitMobile(form.phone),
           enquiryType: form.enquiryType,
           message: form.message.trim(),
         }),
@@ -354,7 +356,9 @@ export default function ContactPage() {
                     name="phone"
                     type="tel"
                     autoComplete="tel"
-                    value={form.phone}
+                    inputMode="numeric"
+                    pattern="[0-9]{10}"
+                    value={tenDigitMobile(form.phone)}
                     onChange={handleChange}
                     aria-invalid={Boolean(errors.phone)}
                     aria-describedby={errors.phone ? 'phone-error' : undefined}

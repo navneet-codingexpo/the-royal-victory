@@ -4,10 +4,10 @@ import { Router } from 'express';
 
 const execFileAsync = promisify(execFile);
 
-const INSTAGRAM_URL = 'https://www.instagram.com/nanotech_water/';
-const INSTAGRAM_HANDLE = 'nanotech_water';
-const YOUTUBE_URL = 'https://www.youtube.com/@scienceexperiments3d';
-const YOUTUBE_CHANNEL_ID = 'UCzT2OkJisiusMfwLA7IHobg';
+const INSTAGRAM_URL = 'https://www.instagram.com/teamroyalvictory';
+const INSTAGRAM_HANDLE = 'teamroyalvictory';
+const YOUTUBE_URL = 'https://www.youtube.com/@TeamRoyalVictoryDreamRiders';
+const YOUTUBE_CHANNEL_ID = 'UCN0D013Wx_KPftCbBQZAPIQ';
 const CACHE_MS = 15 * 60 * 1000;
 
 const browserHeaders = {

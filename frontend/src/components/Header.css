@@ -86,6 +86,10 @@
   box-shadow: 0 8px 24px rgba(11, 29, 58, 0.04);
 }
 
+.site-header .logo-link {
+  margin-left: 1rem;
+}
+
 .site-header__inner {
   display: flex;
   align-items: center;
@@ -150,6 +154,10 @@
   position: static;
 }
 
+.site-header__success {
+  position: static;
+}
+
 .site-header__mega {
   position: absolute;
   top: 100%;
@@ -183,6 +191,14 @@
   gap: 1rem 2.5rem;
 }
 
+.site-header__mega-grid--success {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.95rem 2.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
 .site-header__mega-column {
   list-style: none;
   margin: 0;
@@ -204,7 +220,8 @@
   line-height: 1.35;
 }
 
-.site-header__mega-link:hover {
+.site-header__mega-link:hover,
+.site-header__mega-link.is-active {
   color: #f5e6a8;
 }
 
@@ -214,17 +231,39 @@
 
 .site-header__mobile-sub {
   list-style: none;
-  margin: 0.35rem 0 0.65rem;
-  padding: 0.55rem 0.75rem;
+  margin: 0.4rem 0 0.85rem;
+  padding: 0.7rem 0.85rem;
   display: grid;
-  gap: 0.4rem;
+  gap: 0.35rem;
   background: rgba(11, 29, 58, 0.04);
   border-radius: 0.65rem;
+}
+
+.site-header__mobile-sub[hidden] {
+  display: none;
+}
+
+.site-header__mobile-toggle {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+}
+
+.site-header__mobile-toggle .site-header__chevron {
+  transition: transform 160ms ease;
+}
+
+.site-header__mobile-toggle[aria-expanded='true'] .site-header__chevron {
+  transform: translateY(2px) rotate(225deg);
 }
 
 .site-header__mobile-sub span,
 .site-header__mobile-sub a {
   display: block;
+  padding: 0.45rem 0.2rem;
   color: var(--color-navy);
   text-decoration: none;
   font-size: 0.86rem;
@@ -472,6 +511,12 @@
   outline-offset: 2px;
 }
 
+.site-header__mobile-link.site-header__mobile-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
 .site-header__mobile-cta {
   display: flex;
   align-items: center;
@@ -545,7 +590,7 @@
   }
 
   .site-header__list {
-    margin-left: 0.85rem;
+    margin-left: 2.15rem;
     gap: 0.55rem;
   }
 
@@ -576,7 +621,7 @@
   }
 
   .site-header__list {
-    margin-left: 0.4rem;
+    margin-left: 2rem;
     gap: 0.4rem;
   }
 

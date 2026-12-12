@@ -18,9 +18,9 @@
 
 .logo-image {
   display: block;
-  height: 5rem;
+  height: 4.4rem;
   width: auto;
-  max-width: min(24rem, 72vw);
+  max-width: min(16.5rem, 70vw);
   object-fit: contain;
 }
 
@@ -32,13 +32,13 @@
 }
 
 .logo--on-dark .logo-image {
-  height: 5.1rem;
-  max-width: min(25rem, 78vw);
+  height: 3.6rem;
+  max-width: min(14rem, 78vw);
 }
 
 @media (max-width: 640px) {
   .logo-image {
-    height: 3.75rem;
-    max-width: min(17rem, 74vw);
+    height: 3.15rem;
+    max-width: min(13.5rem, 68vw);
   }
 }

@@ -5,10 +5,17 @@ import SocialLinks from './SocialLinks';
 import { brand } from '../content/brand';
 import { joinNav, mainNav, primaryNav } from '../content/navigation';
 import { productsContent } from '../content/products';
+import { successContent } from '../content/success';
 import './Header.css';
 
 const PRODUCTS_PATH = '/products-wellness';
+const SUCCESS_PATH = '/success-recognition';
 const productCategoryColumns = productsContent.categoryMenu.columns;
+const recognitionLinks = successContent.championGroups.map((group) => ({
+  id: group.id,
+  label: group.title,
+  path: `${SUCCESS_PATH}#${group.id}`,
+}));
 
 function ProductCategoryLabel({ item }) {
   if (item.href) {
@@ -34,13 +41,21 @@ function ProductCategoryLabel({ item }) {
 export default function Header() {
   const [open, setOpen] = useState(false);
   const [productsOpen, setProductsOpen] = useState(false);
+  const [productsMobileOpen, setProductsMobileOpen] = useState(false);
+  const [successOpen, setSuccessOpen] = useState(false);
+  const [successMobileOpen, setSuccessMobileOpen] = useState(false);
   const location = useLocation();
   const menuId = useId();
   const productsMenuId = useId();
+  const productsMobileMenuId = useId();
+  const successMenuId = useId();
+  const successMobileMenuId = useId();
   const toggleRef = useRef(null);
   const panelRef = useRef(null);
   const productsRef = useRef(null);
+  const successRef = useRef(null);
   const productsCloseTimer = useRef(null);
+  const successCloseTimer = useRef(null);
 
   const phoneHref = brand.contact.phone
     ? `tel:${brand.contact.phone.replace(/[^\d+]/g, '')}`
@@ -53,9 +68,32 @@ export default function Header() {
     }
   };
 
+  const clearSuccessClose = () => {
+    if (successCloseTimer.current) {
+      window.clearTimeout(successCloseTimer.current);
+      successCloseTimer.current = null;
+    }
+  };
+
   const openProductsMenu = () => {
     clearProductsClose();
+    clearSuccessClose();
+    setSuccessOpen(false);
     setProductsOpen(true);
+  };
+
+  const openSuccessMenu = () => {
+    clearSuccessClose();
+    clearProductsClose();
+    setProductsOpen(false);
+    setSuccessOpen(true);
+  };
+
+  const scheduleCloseSuccessMenu = () => {
+    clearSuccessClose();
+    successCloseTimer.current = window.setTimeout(() => {
+      setSuccessOpen(false);
+    }, 140);
   };
 
   const scheduleCloseProductsMenu = () => {
@@ -68,27 +106,37 @@ export default function Header() {
   useEffect(() => {
     setOpen(false);
     setProductsOpen(false);
-  }, [location.pathname]);
+    setProductsMobileOpen(false);
+    setSuccessOpen(false);
+    setSuccessMobileOpen(false);
+  }, [location.pathname, location.hash]);
 
   useEffect(
     () => () => {
       clearProductsClose();
+      clearSuccessClose();
     },
     [],
   );
 
   useEffect(() => {
-    if (!productsOpen) return undefined;
+    if (!productsOpen && !successOpen) return undefined;
 
     const onPointerDown = (event) => {
       if (productsOpen && !productsRef.current?.contains(event.target)) {
         setProductsOpen(false);
+      }
+      if (successOpen && !successRef.current?.contains(event.target)) {
+        setSuccessOpen(false);
       }
     };
 
     const onKeyDown = (event) => {
       if (event.key === 'Escape' && productsOpen) {
         setProductsOpen(false);
+      }
+      if (event.key === 'Escape' && successOpen) {
+        setSuccessOpen(false);
       }
     };
 
@@ -98,7 +146,7 @@ export default function Header() {
       document.removeEventListener('mousedown', onPointerDown);
       document.removeEventListener('keydown', onKeyDown);
     };
-  }, [productsOpen]);
+  }, [productsOpen, successOpen]);
 
   useEffect(() => {
     if (!open) return undefined;
@@ -239,6 +287,57 @@ export default function Header() {
                   );
                 }
 
+                if (item.path === SUCCESS_PATH) {
+                  return (
+                    <li
+                      key={item.path}
+                      className="site-header__success"
+                      ref={successRef}
+                      onMouseEnter={openSuccessMenu}
+                      onMouseLeave={scheduleCloseSuccessMenu}
+                    >
+                      <NavLink
+                        to={item.path}
+                        className={({ isActive }) =>
+                          `site-header__link${isActive || successOpen ? ' is-active' : ''}`
+                        }
+                        aria-expanded={successOpen}
+                        aria-controls={successMenuId}
+                        aria-haspopup="true"
+                        onFocus={openSuccessMenu}
+                      >
+                        {item.label}
+                        <span className="site-header__chevron" aria-hidden="true" />
+                      </NavLink>
+                      <div
+                        id={successMenuId}
+                        className={`site-header__mega${successOpen ? ' is-open' : ''}`}
+                        hidden={!successOpen}
+                        onMouseEnter={openSuccessMenu}
+                        onMouseLeave={scheduleCloseSuccessMenu}
+                      >
+                        <div className="site-header__mega-inner">
+                          <ul className="site-header__mega-grid site-header__mega-grid--success">
+                            {recognitionLinks.map((link) => (
+                              <li key={link.id}>
+                                <NavLink
+                                  to={link.path}
+                                  className={`site-header__mega-link${
+                                    location.hash === `#${link.id}` ? ' is-active' : ''
+                                  }`}
+                                  onClick={() => setSuccessOpen(false)}
+                                >
+                                  {link.label}
+                                </NavLink>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      </div>
+                    </li>
+                  );
+                }
+
                 return (
                   <li key={item.path}>
                     <NavLink
@@ -267,7 +366,15 @@ export default function Header() {
             className="site-header__toggle"
             aria-expanded={open}
             aria-controls={menuId}
-            onClick={() => setOpen((value) => !value)}
+            onClick={() => {
+              setOpen((value) => {
+                if (value) {
+                  setProductsMobileOpen(false);
+                  setSuccessMobileOpen(false);
+                }
+                return !value;
+              });
+            }}
           >
             <span className="visually-hidden">
               {open ? 'Close menu' : 'Open menu'}
@@ -289,6 +396,8 @@ export default function Header() {
         hidden={!open}
         onClick={() => {
           setOpen(false);
+          setProductsMobileOpen(false);
+          setSuccessMobileOpen(false);
           toggleRef.current?.focus();
         }}
       />
@@ -306,6 +415,8 @@ export default function Header() {
             className="site-header__panel-close"
             onClick={() => {
               setOpen(false);
+              setProductsMobileOpen(false);
+              setSuccessMobileOpen(false);
               toggleRef.current?.focus();
             }}
           >
@@ -318,10 +429,23 @@ export default function Header() {
             {mainNav.map((item) =>
               item.path === PRODUCTS_PATH ? (
                 <li key={item.path}>
-                  <span className="site-header__mobile-link site-header__mobile-link--label">
+                  <button
+                    type="button"
+                    className={`site-header__mobile-link site-header__mobile-toggle${
+                      productsMobileOpen ? ' is-active' : ''
+                    }`}
+                    aria-expanded={productsMobileOpen}
+                    aria-controls={productsMobileMenuId}
+                    onClick={() => setProductsMobileOpen((value) => !value)}
+                  >
                     {item.label}
-                  </span>
-                  <ul className="site-header__mobile-sub">
+                    <span className="site-header__chevron" aria-hidden="true" />
+                  </button>
+                  <ul
+                    id={productsMobileMenuId}
+                    className="site-header__mobile-sub"
+                    hidden={!productsMobileOpen}
+                  >
                     {productCategoryColumns.flat().map((category) => (
                       <li key={category.id}>
                         {category.href ? (
@@ -335,6 +459,32 @@ export default function Header() {
                         ) : (
                           <span>{category.label}</span>
                         )}
+                      </li>
+                    ))}
+                  </ul>
+                </li>
+              ) : item.path === SUCCESS_PATH ? (
+                <li key={item.path}>
+                  <button
+                    type="button"
+                    className={`site-header__mobile-link site-header__mobile-toggle${
+                      successMobileOpen ? ' is-active' : ''
+                    }`}
+                    aria-expanded={successMobileOpen}
+                    aria-controls={successMobileMenuId}
+                    onClick={() => setSuccessMobileOpen((value) => !value)}
+                  >
+                    {item.label}
+                    <span className="site-header__chevron" aria-hidden="true" />
+                  </button>
+                  <ul
+                    id={successMobileMenuId}
+                    className="site-header__mobile-sub"
+                    hidden={!successMobileOpen}
+                  >
+                    {recognitionLinks.map((link) => (
+                      <li key={link.id}>
+                        <NavLink to={link.path}>{link.label}</NavLink>
                       </li>
                     ))}
                   </ul>

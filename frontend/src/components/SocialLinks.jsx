@@ -5,8 +5,6 @@ const NETWORKS = [
   { key: 'facebook', label: 'Facebook' },
   { key: 'instagram', label: 'Instagram' },
   { key: 'youtube', label: 'YouTube' },
-  { key: 'x', label: 'X' },
-  { key: 'linkedin', label: 'LinkedIn' },
 ];
 
 function SocialIcon({ name }) {
@@ -40,24 +38,6 @@ function SocialIcon({ name }) {
           <path
             fill="currentColor"
             d="M21.6 8.2a2.7 2.7 0 0 0-1.9-1.9C17.9 6 12 6 12 6s-5.9 0-7.7.3A2.7 2.7 0 0 0 2.4 8.2 28 28 0 0 0 2 12a28 28 0 0 0 .4 3.8 2.7 2.7 0 0 0 1.9 1.9C6.1 18 12 18 12 18s5.9 0 7.7-.3a2.7 2.7 0 0 0 1.9-1.9A28 28 0 0 0 22 12a28 28 0 0 0-.4-3.8ZM10.2 14.8V9.2L15.2 12l-5 2.8Z"
-          />
-        </svg>
-      );
-    case 'x':
-      return (
-        <svg {...common}>
-          <path
-            fill="currentColor"
-            d="M16.8 4.5h2.5l-5.5 6.3 6.5 8.7h-5.1l-4-5.2-4.5 5.2H4.2l5.9-6.8L4 4.5h5.2l3.6 4.8 3.999-4.8Zm-.9 13.5h1.4L8.2 5.9H6.7l9.2 12.1Z"
-          />
-        </svg>
-      );
-    case 'linkedin':
-      return (
-        <svg {...common}>
-          <path
-            fill="currentColor"
-            d="M6.4 9.3H3.6V20h2.8V9.3ZM5 4.4a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2ZM20.4 20h-2.8v-5.2c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V20h-2.8V9.3h2.7v1.5h.1c.4-.7 1.3-1.5 2.8-1.5 3 0 3.5 2 3.5 4.5V20Z"
           />
         </svg>
       );
