@@ -573,13 +573,45 @@
 }
 
 @media (max-width: 720px) {
-  .site-header__meta-link {
-    font-size: 0.72rem;
+  .site-header__top-inner {
+    flex-wrap: nowrap;
+    gap: 0.45rem;
+    min-height: 2.25rem;
+    padding-block: 0.3rem;
+  }
+
+  .site-header__social {
+    flex: none;
+    gap: 0.28rem;
+  }
+
+  .site-header__social .social-links__item {
+    width: 1.55rem;
+    height: 1.55rem;
+  }
+
+  .site-header__social .social-links__item svg {
+    width: 0.78rem;
+    height: 0.78rem;
   }
 
   .site-header__contact-group {
-    width: 100%;
-    justify-content: flex-start;
+    flex: 1 1 auto;
+    flex-wrap: nowrap;
+    justify-content: flex-end;
+    gap: 0.45rem;
+    margin-left: 0.35rem;
+    min-width: 0;
+  }
+
+  .site-header__meta-link {
+    font-size: 0.62rem;
+    gap: 0.28rem;
+    white-space: nowrap;
+  }
+
+  .site-header__meta-link .site-header__mail-icon {
+    font-size: 1.45em;
   }
 }
 
