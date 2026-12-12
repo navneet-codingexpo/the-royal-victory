@@ -22,14 +22,14 @@ export const dashboardContent = {
     },
     {
       id: 'blog-photos',
-      label: 'Number of Photos in Blog Post',
+      label: 'Number of Blogs',
       value: 0,
-      note: 'Cover photos on blog posts',
+      note: 'Blog posts saved in the admin panel',
       target: 'blogs',
     },
     {
       id: 'enquiries',
-      label: 'Number of Photos in ENQUIRY',
+      label: 'Numbers of Enquiry',
       value: 0,
       note: 'Contact messages and Join our team registrations',
       target: 'inquiry',

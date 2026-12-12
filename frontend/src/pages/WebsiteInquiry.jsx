@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { joinContent } from '../content/join';
 import { adminFetch } from '../utils/auth';
+import { exportCsv } from '../utils/exportCsv';
 
 const TYPE_LABELS = {
   'contact-team': 'Contact Team',
@@ -170,6 +171,60 @@ export default function WebsiteInquiry() {
   return (
     <div className="inquiry-admin">
       <section className="inquiry-admin__directory" aria-label="Website inquiries">
+        <div className="inquiry-admin__toolbar">
+          <p className="inquiry-admin__count">
+            Showing {visible.length} of {inquiries.length}
+          </p>
+          <button
+            type="button"
+            className="inquiry-admin__btn inquiry-admin__btn--primary"
+            disabled={visible.length === 0}
+            onClick={() => {
+              exportCsv(
+                'website-inquiries',
+                [
+                  { label: 'Received', value: (row) => formatSubmitted(row.createdAt) },
+                  { label: 'Name', value: (row) => row.name },
+                  { label: 'Email', value: (row) => row.email },
+                  { label: 'Phone', value: (row) => row.phone || '' },
+                  { label: 'Source', value: (row) => (row.source === 'join' ? 'Join our team' : 'Contact') },
+                  { label: 'Enquiry', value: (row) => typeLabel(row.enquiryType) },
+                  { label: 'Message', value: (row) => row.message || '' },
+                  { label: 'City', value: (row) => row.details?.city || '' },
+                  { label: 'State', value: (row) => row.details?.state || '' },
+                  { label: 'Education', value: (row) => row.details?.education || '' },
+                  {
+                    label: 'Occupation',
+                    value: (row) =>
+                      row.details ? optionLabel(joinContent.occupations, row.details.occupation) : '',
+                  },
+                  {
+                    label: 'Experience',
+                    value: (row) =>
+                      row.details ? optionLabel(joinContent.experience, row.details.experience) : '',
+                  },
+                  { label: 'Company', value: (row) => row.details?.companyName || '' },
+                  {
+                    label: 'AWPL',
+                    value: (row) =>
+                      row.details ? optionLabel(joinContent.awareness, row.details.awplAwareness) : '',
+                  },
+                  {
+                    label: 'Interest',
+                    value: (row) =>
+                      row.details ? optionLabel(joinContent.interest, row.details.interest) : '',
+                  },
+                  { label: 'Lead', value: (row) => (row.leadStatus === 'lead' ? 'Lead' : 'New') },
+                  { label: 'Remark', value: (row) => row.remark || '' },
+                ],
+                visible,
+              );
+            }}
+          >
+            Export
+          </button>
+        </div>
+
         <div className="inquiry-admin__filters">
           <label>
             Search
@@ -200,10 +255,6 @@ export default function WebsiteInquiry() {
             </select>
           </label>
         </div>
-
-        <p className="inquiry-admin__count">
-          Showing {visible.length} of {inquiries.length}
-        </p>
 
         {visible.length === 0 ? (
           <p className="inquiry-admin__empty">

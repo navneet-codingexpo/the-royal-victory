@@ -38,6 +38,14 @@ export function isAuthenticated() {
   return Boolean(session?.memberId && session?.token);
 }
 
+export function getStaffRole() {
+  return getSession()?.role || 'admin';
+}
+
+export function isAdminSession() {
+  return getStaffRole() === 'admin';
+}
+
 export async function login(memberId, password, remember = true) {
   const id = String(memberId || '').trim();
   const pass = String(password || '');
@@ -59,6 +67,8 @@ export async function login(memberId, password, remember = true) {
 
     const session = {
       memberId: data.memberId || id,
+      name: data.name || '',
+      role: data.role || 'admin',
       token: data.token,
       remember: Boolean(remember),
       loggedInAt: new Date().toISOString(),
@@ -84,6 +94,17 @@ export function adminFetch(path, options = {}) {
     ...options,
     headers,
   });
+}
+
+export function updateSession(patch = {}) {
+  const session = getSession();
+  if (!session) return null;
+  const merged = { ...session };
+  Object.entries(patch).forEach(([key, value]) => {
+    if (value !== undefined) merged[key] = value;
+  });
+  sessionStorage.setItem(AUTH_KEY, JSON.stringify(merged));
+  return merged;
 }
 
 export function logout() {

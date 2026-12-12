@@ -37,6 +37,11 @@ export const brand = {
     linkedin: '',
   },
 
+  awpl: {
+    login: 'https://www.asclepiuswellness.com/login.aspx',
+    registration: 'https://www.asclepiuswellness.com/userpanel/applicantT.aspx',
+  },
+
   leadership: [
     {
       id: 'pranav-kumar-pandey',

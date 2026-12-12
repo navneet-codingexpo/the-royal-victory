@@ -211,13 +211,8 @@ export default function HomePage() {
             </h2>
 
             <ul className="intro-story__principles">
-              {introStory.principles.map((principle, index) => (
-                <li key={principle}>
-                  <span className="intro-story__principle-mark" aria-hidden="true">
-                    {String(index + 1).padStart(2, '0')}
-                  </span>
-                  <span>{principle}</span>
-                </li>
+              {introStory.principles.map((principle) => (
+                <li key={principle}>{principle}</li>
               ))}
             </ul>
 

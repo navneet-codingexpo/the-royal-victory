@@ -201,6 +201,24 @@ export default function Header() {
       <div className="site-header__top">
         <div className="container site-header__top-inner">
           <SocialLinks className="site-header__social" />
+          <div className="site-header__awpl">
+            <a
+              className="site-header__awpl-btn"
+              href={brand.awpl.login}
+              target="_blank"
+              rel="noreferrer"
+            >
+              AWPL Login
+            </a>
+            <a
+              className="site-header__awpl-btn"
+              href={brand.awpl.registration}
+              target="_blank"
+              rel="noreferrer"
+            >
+              AWPL Registration
+            </a>
+          </div>
           <div className="site-header__contact-group">
             {brand.contact.phone && (
               <a className="site-header__meta-link" href={phoneHref}>

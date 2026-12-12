@@ -3,13 +3,13 @@ import { Link, Navigate, useNavigate } from 'react-router-dom';
 import Button from '../components/Button';
 import Logo from '../components/Logo';
 import Seo from '../components/Seo';
-import { DEMO_CREDENTIALS, isAuthenticated, login, rememberedPassword } from '../utils/auth';
+import { isAuthenticated, login } from '../utils/auth';
 import './LoginPage.css';
 
 export default function LoginPage() {
   const navigate = useNavigate();
-  const [memberId, setMemberId] = useState(DEMO_CREDENTIALS.memberId);
-  const [password, setPassword] = useState(rememberedPassword);
+  const [memberId, setMemberId] = useState('');
+  const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [remember, setRemember] = useState(true);
   const [error, setError] = useState('');
@@ -61,15 +61,14 @@ export default function LoginPage() {
               <p className="login-page__eyebrow">Member access</p>
               <h1 id="login-heading">Sign in</h1>
               <p className="login-page__lead">
-                Email and password are prefilled for quick access. You can change
-                them anytime.
+                Enter your email and password to open the admin dashboard.
               </p>
             </div>
 
             <form
               className="login-form"
               method="post"
-              autoComplete="on"
+              autoComplete="off"
               onSubmit={onSubmit}
             >
               <div className="form-field">
@@ -79,7 +78,7 @@ export default function LoginPage() {
                   name="email"
                   type="email"
                   inputMode="email"
-                  autoComplete="email"
+                  autoComplete="off"
                   autoCapitalize="none"
                   autoCorrect="off"
                   spellCheck={false}
@@ -97,7 +96,7 @@ export default function LoginPage() {
                     id="login-password"
                     name="password"
                     type={showPassword ? 'text' : 'password'}
-                    autoComplete="current-password"
+                    autoComplete="new-password"
                     value={password}
                     onChange={(event) => setPassword(event.target.value)}
                     placeholder="Enter your password"

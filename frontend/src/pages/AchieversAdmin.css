@@ -9,6 +9,30 @@
   color: #4a5870;
 }
 
+.achievers-admin__size-note {
+  margin: 0;
+  padding: 0.7rem 0.85rem;
+  border-radius: 0.65rem;
+  background: rgba(212, 175, 55, 0.12);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  color: #0b1d3a;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.achievers-admin__size-note strong {
+  font-weight: 750;
+}
+
+.achievers-admin__hint {
+  margin-top: 0.2rem;
+  color: #4a5870;
+  font-size: 0.78rem;
+  font-weight: 550;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
 .achievers-admin__banner {
   margin: 0;
   padding: 0.8rem 1rem;

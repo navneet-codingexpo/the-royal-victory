@@ -279,6 +279,10 @@ export default function GalleryAdmin() {
             Choose one category, then add as many photos as you need. The whole batch uses that
             category in Moments from our community.
           </p>
+          <p className="gallery-admin__size-note">
+            Best size for the website: <strong>1200 × 900 px</strong> (4:3 landscape). JPG, PNG, or
+            WebP up to 5 MB. Photos are cropped to 4:3 on the homepage and Events &amp; Media pages.
+          </p>
         </div>
         <label>
           Category
@@ -315,7 +319,10 @@ export default function GalleryAdmin() {
           <button type="button" onClick={() => fileInputRef.current?.click()}>
             Add photos
           </button>
-          <p>Select several photos at once, or add another batch. They stay in this category.</p>
+          <p>
+            Select several photos at once, or add another batch. Use 1200 × 900 px for the clearest
+            fit.
+          </p>
         </div>
 
         {files.length ? (

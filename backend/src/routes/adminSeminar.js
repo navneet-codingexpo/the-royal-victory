@@ -1,9 +1,18 @@
 import { Router } from 'express';
 import { z } from 'zod';
-import { createAdminToken, requireAdmin } from '../middleware/requireAdmin.js';
+import { createAdminToken, requireAdmin, requireStaff } from '../middleware/requireAdmin.js';
 import { mongoReady, updateAdminPassword, verifyAdmin } from '../db/mongo.js';
-import { blogDatabaseReady, countPostPhotos } from '../db/blogStore.js';
+import { blogDatabaseReady, countPosts } from '../db/blogStore.js';
 import { countPhotos, galleryDatabaseReady } from '../db/galleryStore.js';
+import {
+  createLeadUser,
+  deleteLeadUser,
+  leadDatabaseReady,
+  listLeadUsers,
+  updateLeadPassword,
+  updateLeadUser,
+  verifyLeadUser,
+} from '../db/leadStore.js';
 import {
   createSeminar,
   deleteRegistration,
@@ -60,6 +69,22 @@ function newEventId() {
 export function createAdminRouter(db) {
   const router = Router();
 
+  router.get('/me', requireStaff(), async (req, res) => {
+    try {
+      const token = createAdminToken(req.adminId, req.staffRole);
+      return res.json({
+        ok: true,
+        memberId: req.adminId,
+        role: req.staffRole,
+        name: req.staff?.name || '',
+        token,
+      });
+    } catch (error) {
+      console.error(error);
+      return res.status(500).json({ ok: false, message: 'Unable to refresh the session.' });
+    }
+  });
+
   router.post('/login', async (req, res) => {
     const memberId = String(req.body?.memberId || '').trim();
     const password = String(req.body?.password || '');
@@ -73,17 +98,32 @@ export function createAdminRouter(db) {
 
     try {
       const ok = await verifyAdmin(memberId, password);
-      if (!ok) {
-        return res.status(401).json({
-          ok: false,
-          message: 'Email or password is incorrect.',
+      if (ok) {
+        return res.json({
+          ok: true,
+          memberId,
+          role: 'admin',
+          name: 'Admin',
+          token: createAdminToken(memberId, 'admin'),
         });
       }
 
-      return res.json({
-        ok: true,
-        memberId,
-        token: createAdminToken(memberId),
+      if (leadDatabaseReady()) {
+        const lead = await verifyLeadUser(memberId, password);
+        if (lead) {
+          return res.json({
+            ok: true,
+            memberId: lead.email,
+            role: lead.role,
+            name: lead.name,
+            token: createAdminToken(lead.email, lead.role),
+          });
+        }
+      }
+
+      return res.status(401).json({
+        ok: false,
+        message: 'Email or password is incorrect.',
       });
     } catch (error) {
       console.error('Admin login failed:', error);
@@ -94,7 +134,7 @@ export function createAdminRouter(db) {
     }
   });
 
-  router.post('/password', requireAdmin, async (req, res) => {
+  router.post('/password', requireStaff(), async (req, res) => {
     const currentPassword = String(req.body?.currentPassword || '');
     const newPassword = String(req.body?.newPassword || '');
 
@@ -118,7 +158,10 @@ export function createAdminRouter(db) {
     }
 
     try {
-      const result = await updateAdminPassword(req.adminId, currentPassword, newPassword);
+      const result =
+        req.staffRole === 'admin'
+          ? await updateAdminPassword(req.adminId, currentPassword, newPassword)
+          : await updateLeadPassword(req.adminId, currentPassword, newPassword);
       if (!result.ok) {
         return res.status(result.reason === 'current' ? 401 : 503).json({
           ok: false,
@@ -138,11 +181,82 @@ export function createAdminRouter(db) {
     }
   });
 
-  router.get('/inquiries', requireAdmin, (_req, res) => {
+  router.get('/leads', requireAdmin, async (_req, res) => {
+    if (!leadDatabaseReady()) {
+      return res.status(503).json({ ok: false, message: 'Lead management is unavailable.' });
+    }
+    try {
+      return res.json({ ok: true, leads: await listLeadUsers() });
+    } catch (error) {
+      console.error(error);
+      return res.status(500).json({ ok: false, message: 'Unable to load lead users.' });
+    }
+  });
+
+  router.post('/leads', requireAdmin, async (req, res) => {
+    if (!leadDatabaseReady()) {
+      return res.status(503).json({ ok: false, message: 'Lead management is unavailable.' });
+    }
+    try {
+      const lead = await createLeadUser({
+        name: req.body?.name,
+        email: req.body?.email,
+        password: req.body?.password,
+        role: req.body?.role,
+      });
+      return res.status(201).json({ ok: true, lead });
+    } catch (error) {
+      return res.status(error.status || 500).json({
+        ok: false,
+        message: error.message || 'Unable to add this lead user.',
+      });
+    }
+  });
+
+  router.patch('/leads/:id', requireAdmin, async (req, res) => {
+    if (!leadDatabaseReady()) {
+      return res.status(503).json({ ok: false, message: 'Lead management is unavailable.' });
+    }
+    try {
+      const lead = await updateLeadUser(req.params.id, {
+        name: req.body?.name,
+        email: req.body?.email,
+        password: req.body?.password,
+        role: req.body?.role,
+      });
+      if (!lead) {
+        return res.status(404).json({ ok: false, message: 'Lead user not found.' });
+      }
+      return res.json({ ok: true, lead });
+    } catch (error) {
+      return res.status(error.status || 500).json({
+        ok: false,
+        message: error.message || 'Unable to update this lead user.',
+      });
+    }
+  });
+
+  router.delete('/leads/:id', requireAdmin, async (req, res) => {
+    if (!leadDatabaseReady()) {
+      return res.status(503).json({ ok: false, message: 'Lead management is unavailable.' });
+    }
+    try {
+      const removed = await deleteLeadUser(req.params.id);
+      if (!removed) {
+        return res.status(404).json({ ok: false, message: 'Lead user not found.' });
+      }
+      return res.json({ ok: true });
+    } catch (error) {
+      console.error(error);
+      return res.status(500).json({ ok: false, message: 'Unable to remove this lead user.' });
+    }
+  });
+
+  router.get('/inquiries', requireStaff('inquiry'), (_req, res) => {
     return res.json({ ok: true, inquiries: listInquiries(db) });
   });
 
-  router.patch('/inquiries/:id', requireAdmin, (req, res) => {
+  router.patch('/inquiries/:id', requireStaff('inquiry'), (req, res) => {
     const target = parseInquiryId(req.params.id);
     if (!target) {
       return res.status(404).json({ ok: false, message: 'Inquiry not found.' });
@@ -266,13 +380,13 @@ function countEnquiries(db) {
 
 function createSeminarAdminRouter(db) {
   const router = Router();
-  router.use(requireAdmin);
+  router.use(requireStaff('seminar'));
 
   router.get('/summary', async (_req, res) => {
     try {
       const registrations = seminarDatabaseReady() ? (await seminarSummary()).registrations : 0;
       const galleryPhotos = galleryDatabaseReady() ? await countPhotos() : 0;
-      const blogPhotos = blogDatabaseReady() ? await countPostPhotos() : 0;
+      const blogPhotos = blogDatabaseReady() ? await countPosts() : 0;
       return res.json({
         ok: true,
         registrations,
@@ -297,6 +411,9 @@ function createSeminarAdminRouter(db) {
   });
 
   router.post('/events', async (req, res) => {
+    if (req.staffRole !== 'admin') {
+      return res.status(403).json({ ok: false, message: 'You do not have access to this section.' });
+    }
     if (!seminarDatabaseReady()) return unavailable(res);
     const result = eventSchema.safeParse(req.body);
     if (!result.success) return validationError(res, result);
@@ -320,6 +437,9 @@ function createSeminarAdminRouter(db) {
   });
 
   router.patch('/events/:id', async (req, res) => {
+    if (req.staffRole !== 'admin') {
+      return res.status(403).json({ ok: false, message: 'You do not have access to this section.' });
+    }
     if (!seminarDatabaseReady()) return unavailable(res);
     const current = await findSeminar(req.params.id);
     if (!current) {
@@ -351,6 +471,9 @@ function createSeminarAdminRouter(db) {
   });
 
   router.delete('/events/:id', async (req, res) => {
+    if (req.staffRole !== 'admin') {
+      return res.status(403).json({ ok: false, message: 'You do not have access to this section.' });
+    }
     if (!seminarDatabaseReady()) return unavailable(res);
     try {
       const removed = await deleteSeminar(req.params.id);

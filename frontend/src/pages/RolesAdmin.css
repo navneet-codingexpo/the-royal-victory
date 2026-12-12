@@ -1,0 +1,159 @@
+.roles-admin {
+  display: grid;
+  gap: 1rem;
+}
+
+.roles-admin__panel {
+  display: grid;
+  gap: 0.9rem;
+  padding: 1.15rem 1.15rem 1.25rem;
+  background: #fff;
+  border: 1px solid rgba(11, 29, 58, 0.08);
+  border-radius: 0.9rem;
+  box-shadow: 0 10px 24px rgba(11, 29, 58, 0.05);
+}
+
+.roles-admin__head h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  color: #0b1d3a;
+}
+
+.roles-admin__head p,
+.roles-admin__status {
+  margin: 0.25rem 0 0;
+  color: #4a5870;
+  line-height: 1.5;
+}
+
+.roles-admin__banner {
+  margin: 0;
+  padding: 0.75rem 0.9rem;
+  border-radius: 0.65rem;
+  background: rgba(212, 175, 55, 0.14);
+  color: #0b1d3a;
+}
+
+.roles-admin__banner--error {
+  background: rgba(138, 43, 43, 0.1);
+  color: #8a2b2b;
+}
+
+.roles-admin__form,
+.roles-admin__edit {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.roles-admin__form label,
+.roles-admin__edit label {
+  display: grid;
+  gap: 0.35rem;
+  color: #8a7340;
+  font-size: 0.72rem;
+  font-weight: 750;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.roles-admin__form input,
+.roles-admin__form select,
+.roles-admin__edit input,
+.roles-admin__edit select {
+  width: 100%;
+  border: 1px solid rgba(11, 29, 58, 0.16);
+  border-radius: 0.55rem;
+  padding: 0.65rem 0.75rem;
+  font: inherit;
+  font-weight: 550;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #0b1d3a;
+  background: #fff;
+}
+
+.roles-admin__primary,
+.roles-admin__actions button {
+  appearance: none;
+  border: 1px solid rgba(11, 29, 58, 0.16);
+  background: #fff;
+  color: #0b1d3a;
+  border-radius: 999px;
+  padding: 0.55rem 1rem;
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.roles-admin__primary {
+  background: #0b1d3a;
+  border-color: #0b1d3a;
+  color: #fff;
+  justify-self: start;
+}
+
+.roles-admin__primary:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.roles-admin__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.roles-admin__list li {
+  padding: 0.95rem 1rem;
+  background: #fbfaf7;
+  border: 1px solid rgba(11, 29, 58, 0.08);
+  border-radius: 0.75rem;
+}
+
+.roles-admin__row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.85rem 1rem;
+  align-items: center;
+}
+
+.roles-admin__row strong {
+  display: block;
+  color: #0b1d3a;
+}
+
+.roles-admin__row span,
+.roles-admin__row em {
+  display: block;
+  color: #4a5870;
+  font-size: 0.86rem;
+  font-style: normal;
+}
+
+.roles-admin__row em {
+  color: #8a7340;
+  font-weight: 700;
+}
+
+.roles-admin__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+@media (min-width: 900px) {
+  .roles-admin__form,
+  .roles-admin__edit {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .roles-admin__form .roles-admin__primary,
+  .roles-admin__edit .roles-admin__actions {
+    grid-column: 1 / -1;
+  }
+}

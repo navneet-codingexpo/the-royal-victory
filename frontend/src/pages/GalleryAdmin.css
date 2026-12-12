@@ -51,6 +51,21 @@
   color: #4a5870;
 }
 
+.gallery-admin__size-note {
+  margin-top: 0.65rem !important;
+  padding: 0.7rem 0.85rem;
+  border-radius: 0.65rem;
+  background: rgba(212, 175, 55, 0.12);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  color: #0b1d3a !important;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.gallery-admin__size-note strong {
+  font-weight: 750;
+}
+
 .gallery-admin__add {
   display: flex;
   gap: 0.45rem;

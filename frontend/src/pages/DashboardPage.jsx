@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
 import Logo from '../components/Logo';
 import Seo from '../components/Seo';
@@ -6,22 +6,45 @@ import { dashboardContent } from '../content/dashboard';
 import AchieversAdmin from './AchieversAdmin';
 import BlogAdmin from './BlogAdmin';
 import GalleryAdmin from './GalleryAdmin';
+import RolesAdmin from './RolesAdmin';
 import SeminarAdmin from './SeminarAdmin';
 import WebsiteInquiry from './WebsiteInquiry';
-import { adminFetch, getSession, isAuthenticated, logout, rememberPassword } from '../utils/auth';
+import {
+  adminFetch,
+  getSession,
+  getStaffRole,
+  isAuthenticated,
+  logout,
+  rememberPassword,
+  updateSession,
+} from '../utils/auth';
 import './DashboardPage.css';
 
 const SIDEBAR_KEY = 'trv_admin_sidebar_hidden';
 
 const NAV_ITEMS = [
-  { id: 'dashboard', label: 'Dashboard' },
-  { id: 'seminar', label: 'Seminar' },
-  { id: 'gallery', label: 'Gallery' },
-  { id: 'blogs', label: 'Blogs' },
-  { id: 'achievers', label: 'Achievers' },
-  { id: 'inquiry', label: 'Website Inquiry' },
-  { id: 'password', label: 'Change password' },
+  { id: 'dashboard', label: 'Dashboard', roles: ['admin'] },
+  { id: 'seminar', label: 'Seminar', roles: ['admin', 'seminar', 'both'] },
+  { id: 'gallery', label: 'Gallery', roles: ['admin'] },
+  { id: 'blogs', label: 'Blogs', roles: ['admin'] },
+  { id: 'achievers', label: 'Achievers', roles: ['admin'] },
+  { id: 'inquiry', label: 'Website Inquiry', roles: ['admin', 'inquiry', 'both'] },
+  { id: 'roles', label: 'Roles', roles: ['admin'] },
+  { id: 'password', label: 'Change password', roles: ['admin'] },
 ];
+
+function defaultNav(role) {
+  if (role === 'seminar' || role === 'both') return 'seminar';
+  if (role === 'inquiry') return 'inquiry';
+  return 'dashboard';
+}
+
+function roleEyebrow(role) {
+  if (role === 'seminar') return 'Seminar lead';
+  if (role === 'inquiry') return 'Website Inquiry lead';
+  if (role === 'both') return 'Seminar + Website Inquiry';
+  return 'Admin';
+}
 
 function ChangePassword() {
   const [form, setForm] = useState({
@@ -131,7 +154,13 @@ function ChangePassword() {
 
 export default function DashboardPage() {
   const navigate = useNavigate();
-  const [activeNav, setActiveNav] = useState('seminar');
+  const session = getSession();
+  const [staffRole, setStaffRole] = useState(() => getStaffRole());
+  const navItems = useMemo(
+    () => NAV_ITEMS.filter((item) => item.roles.includes(staffRole || 'admin')),
+    [staffRole],
+  );
+  const [activeNav, setActiveNav] = useState(() => defaultNav(getStaffRole()));
   const [metrics, setMetrics] = useState(dashboardContent.metrics);
   const [sidebarHidden, setSidebarHidden] = useState(() => {
     try {
@@ -140,6 +169,34 @@ export default function DashboardPage() {
       return false;
     }
   });
+
+  useEffect(() => {
+    let cancelled = false;
+    adminFetch('/api/admin/me')
+      .then(async (response) => {
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok || !data.ok || cancelled) return;
+        updateSession({
+          role: data.role,
+          name: data.name || '',
+          token: data.token || undefined,
+          memberId: data.memberId,
+        });
+        setStaffRole(data.role || 'admin');
+      })
+      .catch(() => {
+        /* Keep the signed-in role if the refresh request fails. */
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!navItems.some((item) => item.id === activeNav)) {
+      setActiveNav(defaultNav(staffRole));
+    }
+  }, [activeNav, navItems, staffRole]);
 
   const toggleSidebar = () => {
     setSidebarHidden((hidden) => {
@@ -185,8 +242,7 @@ export default function DashboardPage() {
     return <Navigate to="/login" replace />;
   }
 
-  const session = getSession();
-  const activeItem = NAV_ITEMS.find((item) => item.id === activeNav) || NAV_ITEMS[0];
+  const activeItem = navItems.find((item) => item.id === activeNav) || navItems[0];
 
   const onLogout = () => {
     logout();
@@ -212,7 +268,7 @@ export default function DashboardPage() {
           </div>
 
           <nav className="admin-panel__nav">
-            {NAV_ITEMS.map((item) => (
+            {navItems.map((item) => (
               <button
                 key={item.id}
                 type="button"
@@ -251,8 +307,8 @@ export default function DashboardPage() {
                 {sidebarHidden ? 'Show sidebar' : 'Hide sidebar'}
               </button>
               <div>
-                <p className="admin-panel__eyebrow">Admin</p>
-                <h1 id="dashboard-heading">{activeItem.label}</h1>
+                <p className="admin-panel__eyebrow">{roleEyebrow(staffRole)}</p>
+                <h1 id="dashboard-heading">{activeItem?.label || 'Dashboard'}</h1>
               </div>
             </div>
             <Link to="/" className="admin-panel__site-link">
@@ -293,13 +349,15 @@ export default function DashboardPage() {
               <AchieversAdmin />
             ) : activeNav === 'inquiry' ? (
               <WebsiteInquiry />
+            ) : activeNav === 'roles' ? (
+              <RolesAdmin />
             ) : activeNav === 'password' ? (
               <ChangePassword />
             ) : (
               <div className="admin-panel__placeholder">
-                <p className="admin-panel__placeholder-title">{activeItem.label}</p>
+                <p className="admin-panel__placeholder-title">{activeItem?.label}</p>
                 <p className="admin-panel__placeholder-text">
-                  This section is ready for content. Manage {activeItem.label.toLowerCase()}{' '}
+                  This section is ready for content. Manage {activeItem?.label?.toLowerCase()}{' '}
                   from here soon.
                 </p>
               </div>

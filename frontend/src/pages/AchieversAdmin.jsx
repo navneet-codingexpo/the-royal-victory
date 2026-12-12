@@ -141,6 +141,11 @@ export default function AchieversAdmin() {
         Add a photo, name, and designation for each person. They appear in the matching recognition
         on Success &amp; Recognition.
       </p>
+      <p className="achievers-admin__size-note">
+        Best photo size for the website: <strong>800 × 800 px</strong> (square). JPG, PNG, or WebP
+        up to 5 MB. Photos show as a circle on Success &amp; Recognition, so keep the face near the
+        centre.
+      </p>
       {message ? <p className="achievers-admin__banner">{message}</p> : null}
       {error ? <p className="achievers-admin__banner achievers-admin__banner--error">{error}</p> : null}
       {status === 'loading' ? <p className="achievers-admin__status">Loading achievers…</p> : null}
@@ -186,6 +191,7 @@ export default function AchieversAdmin() {
                     accept="image/jpeg,image/png,image/webp,image/gif"
                     onChange={(event) => setFile(event.target.files?.[0] || null)}
                   />
+                  <span className="achievers-admin__hint">Use 800 × 800 px for the clearest circle crop.</span>
                 </label>
                 {preview ? <img className="achievers-admin__preview" src={preview} alt="" /> : null}
                 <div className="achievers-admin__actions">

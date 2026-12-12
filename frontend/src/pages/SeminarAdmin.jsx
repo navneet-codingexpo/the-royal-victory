@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { seminarContent } from '../content/seminar';
-import { adminFetch } from '../utils/auth';
+import { adminFetch, isAdminSession } from '../utils/auth';
+import { exportCsv } from '../utils/exportCsv';
 import { tenDigitMobile } from '../utils/mobile';
 
 const emptyEvent = { title: '', date: '', place: '' };
@@ -151,6 +152,7 @@ function RemarkEditor({ item, onSaved }) {
 }
 
 export default function SeminarAdmin({ onChange }) {
+  const canManageEvents = isAdminSession();
   const [events, setEvents] = useState([]);
   const [registrations, setRegistrations] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -415,6 +417,7 @@ export default function SeminarAdmin({ onChange }) {
         </p>
       ) : null}
 
+      {canManageEvents ? (
       <div className="seminar-admin__toolbar">
         <button
           type="button"
@@ -439,8 +442,9 @@ export default function SeminarAdmin({ onChange }) {
           Posted seminars ({events.length})
         </button>
       </div>
+      ) : null}
 
-      {composerOpen ? (
+      {canManageEvents && composerOpen ? (
         <form className="seminar-admin__publish" onSubmit={publishEvent}>
           <div className="seminar-admin__block-head">
             <h2>Post a seminar</h2>
@@ -572,9 +576,50 @@ export default function SeminarAdmin({ onChange }) {
       ) : null}
 
       <section className="seminar-admin__directory" aria-labelledby="seminar-registrations-heading">
-        <div className="seminar-admin__block-head">
-          <h2 id="seminar-registrations-heading">Registrations</h2>
-          <p>Filter by seminar, venue, or the city a person entered. Open a row to read every answer.</p>
+        <div className="seminar-admin__block-head seminar-admin__block-head--split">
+          <div>
+            <h2 id="seminar-registrations-heading">Registrations</h2>
+            <p>Filter by seminar, venue, or the city a person entered. Open a row to read every answer.</p>
+          </div>
+          <button
+            type="button"
+            className="seminar-admin__btn seminar-admin__btn--primary"
+            disabled={filtered.length === 0}
+            onClick={() => {
+              exportCsv(
+                'seminar-registrations',
+                [
+                  { label: 'Submitted', value: (row) => formatSubmitted(row.createdAt) },
+                  { label: 'Full name', value: (row) => row.fullName },
+                  { label: 'Mobile', value: (row) => row.mobile },
+                  { label: 'Email', value: (row) => row.email },
+                  { label: 'City', value: (row) => row.city },
+                  { label: 'State', value: (row) => row.state },
+                  { label: 'Seminar', value: (row) => row.eventTitle || 'General registration' },
+                  { label: 'Seminar date', value: (row) => formatEventDate(seminarDate(row, events)) },
+                  { label: 'Venue', value: (row) => venueFor(row, events) },
+                  {
+                    label: 'Occupation',
+                    value: (row) => labelFor(seminarContent.occupations, row.occupation),
+                  },
+                  {
+                    label: 'Experience',
+                    value: (row) => labelFor(seminarContent.experience, row.experience),
+                  },
+                  {
+                    label: 'Focus area',
+                    value: (row) => labelFor(seminarContent.focusAreas, row.focusArea),
+                  },
+                  { label: 'Expectation', value: (row) => row.expectation },
+                  { label: 'Remark', value: (row) => row.remark || '' },
+                  { label: 'Status', value: (row) => (row.status === 'disabled' ? 'Disabled' : 'Active') },
+                ],
+                filtered,
+              );
+            }}
+          >
+            Export
+          </button>
         </div>
 
         <form className="seminar-admin__filters" onSubmit={(event) => event.preventDefault()}>

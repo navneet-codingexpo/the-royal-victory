@@ -4,6 +4,7 @@ import { bindSeminarDatabase, prepareSeminarCollections } from './seminarStore.j
 import { bindBlogDatabase, prepareBlogCollections } from './blogStore.js';
 import { bindGalleryDatabase, prepareGalleryCollections } from './galleryStore.js';
 import { bindAchieverDatabase, prepareAchieverCollections } from './achieverStore.js';
+import { bindLeadDatabase, prepareLeadCollections } from './leadStore.js';
 
 let client;
 let database;
@@ -51,11 +52,13 @@ export async function connectMongo() {
   bindBlogDatabase(database);
   bindGalleryDatabase(database);
   bindAchieverDatabase(database);
+  bindLeadDatabase(database);
   await ensureAdmin(database);
   await prepareSeminarCollections();
   await prepareBlogCollections();
   await prepareGalleryCollections();
   await prepareAchieverCollections();
+  await prepareLeadCollections();
   return database;
 }
 

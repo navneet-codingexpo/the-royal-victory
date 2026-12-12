@@ -394,42 +394,80 @@ export default function BlogAdmin() {
           <h2>Categories</h2>
           <p>These names are the filters on the Blogs page.</p>
         </div>
-        <ul>
-          {categories.map((category) => (
-            <li key={category.id}>
-              <input
-                value={categoryNames[category.id] ?? category.name}
-                maxLength={40}
-                aria-label={`Rename ${category.name}`}
-                onChange={(event) =>
-                  setCategoryNames((current) => ({ ...current, [category.id]: event.target.value }))
-                }
-              />
-              <button type="button" onClick={() => saveCategory(category)}>
-                Save
-              </button>
-              <button type="button" onClick={() => removeCategory(category)}>
-                Remove
-              </button>
-            </li>
-          ))}
-        </ul>
+
         <label className="blog-admin__new-category">
           Add category
           <span className="blog-admin__add">
             <input
               value={form.categoryName}
               maxLength={40}
-              placeholder="New category"
+              placeholder="e.g. Leadership"
               onChange={(event) =>
                 setForm((current) => ({ ...current, categoryName: event.target.value }))
               }
+              onKeyDown={(event) => {
+                if (event.key === 'Enter') {
+                  event.preventDefault();
+                  addCategory();
+                }
+              }}
             />
-            <button type="button" onClick={addCategory}>
+            <button type="button" className="blog-admin__primary" onClick={addCategory}>
               Add
             </button>
           </span>
         </label>
+
+        {categories.length === 0 ? (
+          <p className="blog-admin__category-empty">No categories yet. Add one above.</p>
+        ) : (
+          <ul className="blog-admin__category-list">
+            {categories.map((category) => {
+              const draft = categoryNames[category.id] ?? category.name;
+              const dirty = draft.trim() !== category.name;
+              return (
+                <li key={category.id} className="blog-admin__category-row">
+                  <input
+                    className="blog-admin__category-name"
+                    value={draft}
+                    maxLength={40}
+                    aria-label={`Rename ${category.name}`}
+                    onChange={(event) =>
+                      setCategoryNames((current) => ({
+                        ...current,
+                        [category.id]: event.target.value,
+                      }))
+                    }
+                    onKeyDown={(event) => {
+                      if (event.key === 'Enter' && dirty) {
+                        event.preventDefault();
+                        saveCategory(category);
+                      }
+                    }}
+                  />
+                  <div className="blog-admin__category-actions">
+                    <button
+                      type="button"
+                      className="blog-admin__category-save"
+                      disabled={!dirty || saving}
+                      onClick={() => saveCategory(category)}
+                    >
+                      Save
+                    </button>
+                    <button
+                      type="button"
+                      className="blog-admin__category-remove"
+                      disabled={saving}
+                      onClick={() => removeCategory(category)}
+                    >
+                      Remove
+                    </button>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        )}
       </section>
 
       <div className="blog-admin__toolbar">

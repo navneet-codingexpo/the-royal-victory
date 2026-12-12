@@ -247,3 +247,7 @@ export async function deletePost(slug) {
 export async function countPostPhotos() {
   return posts().countDocuments({ image: { $type: 'string', $ne: '' } });
 }
+
+export async function countPosts() {
+  return posts().countDocuments({});
+}
